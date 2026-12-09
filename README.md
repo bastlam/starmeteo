@@ -11,6 +11,29 @@ Version service/TUI de l'installation StarMeteo, déployée séparément dans
 - horaires par défaut `0,1 * * * *` ;
 - répétition `1` pour l'heure et `4` pour les prévisions.
 
+## Câblage de l'antenne
+
+`rpitx` utilise le signal **GPIO 4**, soit la **broche physique 7** du
+connecteur 40 broches, comme sortie RF. Selon le modèle de Raspberry Pi, le
+repérage peut être contrôlé avec le schéma de brochage BCM :
+
+- coupez l'alimentation du Raspberry Pi ;
+- repérez la broche physique **7 (GPIO 4, BCM 4 / GPCLK0)**, à côté du +5 V et
+  de la masse, sans la confondre avec une autre broche 3,3 V ;
+- connectez sur cette seule broche un court fil conducteur servant d'antenne ;
+- le fil n'a pas besoin d'être relié à la masse ;
+- redémarrez le Raspberry Pi après le câblage.
+
+![Antenne filaire reliée au GPIO 4 du Raspberry Pi 3B](docs/rpbi3b.jpg)
+
+La longueur optimale dépend de la fréquence. Quelques centimètres suffisent
+pour les essais locaux indiqués par le projet
+[f5oeo/rpitx](https://github.com/f5oeo/rpitx#hardware). Pour une installation
+permanente, utilisez un filtre passe-bande adapté et une antenne accordée afin
+de limiter les harmoniques et les rayonnements hors bande. `rpitx` est un
+émetteur expérimental : vérifiez les limites de puissance, de fréquence et
+d'autorisation applicables dans votre pays avant toute émission.
+
 ## Installation
 
 Copier le dossier sur le Raspberry Pi dans `/home/bastien/starmeteoV2`, puis :
