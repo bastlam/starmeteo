@@ -1,0 +1,6 @@
+/bin/
+/config.json
+*.pyc
+__pycache__/
+vendor/rf-tools/build/*.o
+vendor/rf-tools/build/starmeteo

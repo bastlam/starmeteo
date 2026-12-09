@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "location": {
+    "latitude": 45.7567,
+    "longitude": 4.774,
+    "timezone": "Europe/Paris",
+    "model": "best_match"
+  },
+  "schedule": {
+    "time": "0,1 * * * *",
+    "forecast": "0,1 * * * *",
+    "pause_seconds": 3
+  },
+  "station": {
+    "area_id": 75,
+    "frequency_hz": 466206250,
+    "baud_rate": 1200,
+    "time_repeats": 1,
+    "forecast_repeats": 4
+  },
+  "paths": {
+    "encoder": "/home/bastien/starmeteoV2/bin/starmeteo",
+    "pocsag": "/home/bastien/starmeteoV2/bin/pocsag"
+  }
+}
