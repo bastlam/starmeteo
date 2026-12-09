@@ -3,25 +3,29 @@ set -euo pipefail
 
 SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INSTALL_DIR="${INSTALL_DIR:-/home/bastien/starmeteoV2}"
-SOURCE_POCSAG="${SOURCE_POCSAG:-/home/bastien/starmeteo/rpitx/pocsag}"
 OWNER="${STARMETEO_OWNER:-bastien:bastien}"
-VENDOR_RPITX="${SOURCE_DIR}/vendor/rf-tools"
+VENDOR_RF_TOOLS="${SOURCE_DIR}/vendor/rf-tools"
+VENDOR_RPITX="${SOURCE_DIR}/vendor/rpitx"
 
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "Ce script doit être lancé avec sudo." >&2
   exit 1
 fi
 
-if [[ ! -x "${SOURCE_POCSAG}" ]]; then
-  echo "Binaire pocsag introuvable ou non exécutable: ${SOURCE_POCSAG}" >&2
-  exit 1
-fi
-
 install -d -m 0755 "${INSTALL_DIR}/bin"
 echo "Compilation de l'encodeur rf-tools épinglé..."
-make -C "${VENDOR_RPITX}/build" -B starmeteo
-install -m 0755 "${VENDOR_RPITX}/build/starmeteo" "${INSTALL_DIR}/bin/starmeteo"
-install -m 0755 "${SOURCE_POCSAG}" "${INSTALL_DIR}/bin/pocsag"
+make -C "${VENDOR_RF_TOOLS}/build" -B starmeteo
+echo "Compilation du transmetteur rpitx épinglé..."
+make -C "${VENDOR_RPITX}/src/librpitx" -B librpitx
+"${CXX:-c++}" -std=c++11 -Wall -O3 -Wno-unused-variable \
+  -I"${VENDOR_RPITX}/src" \
+  -o "${SOURCE_DIR}/pocsag" \
+  "${VENDOR_RPITX}/src/pocsag/pocsag.cpp" \
+  "${VENDOR_RPITX}/src/librpitx/librpitx.a" \
+  -lm -lrt -lpthread
+install -m 0755 "${VENDOR_RF_TOOLS}/build/starmeteo" "${INSTALL_DIR}/bin/starmeteo"
+install -m 0755 "${SOURCE_DIR}/pocsag" "${INSTALL_DIR}/bin/pocsag"
+rm -f "${SOURCE_DIR}/pocsag"
 
 if [[ "$(readlink -f "${SOURCE_DIR}")" != "$(readlink -f "${INSTALL_DIR}")" ]]; then
   install -m 0755 "${SOURCE_DIR}/starmeteo_v2.py" "${INSTALL_DIR}/starmeteo_v2.py"

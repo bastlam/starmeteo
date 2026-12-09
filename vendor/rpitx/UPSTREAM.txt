@@ -1,0 +1,7 @@
+rpitx repository: https://github.com/f5oeo/rpitx
+Commit: ee7ff57b77962536fda4daa523749c04af6beec7
+Component: src/pocsag/pocsag.cpp and LICENSE
+
+librpitx repository: https://github.com/f5oeo/librpitx
+Commit: c9714b2a7da7cb154f8d2d480200a09e495793bb
+

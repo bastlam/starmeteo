@@ -23,7 +23,7 @@ L'installation :
 
 1. compile l'encodeur `starmeteo` depuis la version de `jfdelnero/rf-tools`
    épinglée dans `vendor/rf-tools` ;
-2. copie le binaire `pocsag` déjà utilisé par l'installation actuelle ;
+2. compile `pocsag` et `librpitx` depuis les versions rpitx épinglées ;
 3. crée `config.json` uniquement s'il n'existe pas ;
 4. active le service systemd `starmeteo-v2.service`, qui assure seul la
    planification automatique sans entrée crontab.
@@ -82,6 +82,13 @@ La version amont récente ajoute un bloc de probabilités de pluie et attend les
 codes pictogrammes en hexadécimal. V2 convertit les codes Open-Meteo en
 hexadécimal et utilise `-norain` pour conserver le format cinq jours validé sur
 la station.
+
+## Sources du transmetteur
+
+Les sources nécessaires de `f5oeo/rpitx` et `f5oeo/librpitx` sont épinglées
+dans `vendor/rpitx`. Le binaire `pocsag` est compilé localement sur le
+Raspberry Pi pendant l'installation ; aucun binaire ARM n'est publié dans le
+dépôt.
 
 ## Mise en service
 
