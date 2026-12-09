@@ -1,21 +1,18 @@
 # StarMeteo V2
 
-Version service/TUI de l'installation StarMeteo, déployée séparément dans
-`/home/bastien/starmeteoV2`.
+Service de transmission POCSAG pour station météo StarMeteo sur Raspberry Pi.
+Il récupère les prévisions sur Open-Meteo, encode les trames avec `rf-tools`,
+les émet avec `rpitx` et pilote l'ensemble via un service systemd.
 
-## Ce qui est conservé
-
-- aucune planification StarMeteo dans `sudo crontab` ;
-- encodeur POCSAG StarMeteo, fréquence `466206250` Hz, zone `75` ;
-- envoi horaire puis prévisions avec 3 secondes de pause ;
-- horaires par défaut `0,1 * * * *` ;
-- répétition `1` pour l'heure et `4` pour les prévisions.
+La planification est gérée directement par le service et reste configurable
+dans la TUI. Aucune entrée `crontab` n'est nécessaire.
 
 ## Câblage de l'antenne
 
 `rpitx` utilise le signal **GPIO 4**, soit la **broche physique 7** du
 connecteur 40 broches, comme sortie RF. Selon le modèle de Raspberry Pi, le
-repérage peut être contrôlé avec le schéma de brochage BCM :
+repérage peut être contrôlé avec le schéma de brochage BCM
+([schéma](https://elinux.org/RPi_Low-level_peripherals#General_Purpose_Input.2FOutput_.28GPIO.29)) :
 
 - coupez l'alimentation du Raspberry Pi ;
 - repérez la broche physique **7 (GPIO 4, BCM 4 / GPCLK0)**, à côté du +5 V et
@@ -36,10 +33,11 @@ d'autorisation applicables dans votre pays avant toute émission.
 
 ## Installation
 
-Copier le dossier sur le Raspberry Pi dans `/home/bastien/starmeteoV2`, puis :
+Copier le dossier sur le Raspberry Pi dans
+`/home/VOTRE_UTILISATEUR/starmeteoV2`, puis adapter et exécuter :
 
 ```sh
-sudo /home/bastien/starmeteoV2/install.sh
+sudo /home/VOTRE_UTILISATEUR/starmeteoV2/install.sh
 ```
 
 L'installation :
@@ -63,6 +61,10 @@ La configuration est enregistrée atomiquement dans `config.json` et le service
 la relit automatiquement. La TUI permet aussi de suspendre ou de réactiver les
 émissions automatiques.
 
+Les commandes de prévisualisation ne déclenchent aucune émission RF. Elles
+permettent de vérifier les prévisions récupérées et les arguments générés avant
+un test sur la station.
+
 Les planifications sont des expressions cron à cinq champs :
 
 ```text
@@ -76,7 +78,7 @@ minute heure jour-du-mois mois jour-de-semaine
 systemctl status starmeteo-v2.service
 journalctl -u starmeteo-v2.service -f
 sudo systemctl restart starmeteo-v2.service
-sudo /home/bastien/starmeteoV2/starmeteo_v2.py --config /home/bastien/starmeteoV2/config.json transmit --frame both --dry-run
+/home/VOTRE_UTILISATEUR/starmeteoV2/starmeteo_v2.py --config /home/VOTRE_UTILISATEUR/starmeteoV2/config.json transmit --frame both --dry-run
 ```
 
 ## Désinstallation
@@ -85,16 +87,18 @@ Pour arrêter et retirer uniquement le service, son unité systemd et le
 lanceur de TUI, tout en conservant les sources et la configuration :
 
 ```sh
-sudo /home/bastien/starmeteoV2/uninstall.sh
+sudo /home/VOTRE_UTILISATEUR/starmeteoV2/uninstall.sh
 ```
 
-Pour supprimer également `/home/bastien/starmeteoV2`, y compris les binaires :
+Pour supprimer également `/home/VOTRE_UTILISATEUR/starmeteoV2`, y compris les
+binaires :
 
 ```sh
-sudo /home/bastien/starmeteoV2/uninstall.sh --purge
+sudo /home/VOTRE_UTILISATEUR/starmeteoV2/uninstall.sh --purge
 ```
 
-Le dossier historique `/home/bastien/starmeteo` n'est jamais supprimé.
+Le dossier historique `/home/VOTRE_UTILISATEUR/starmeteo`, s'il existe, n'est
+jamais supprimé.
 
 Le `dry-run` récupère les prévisions et génère les commandes sans émission RF.
 L'émission manuelle sans `--dry-run` nécessite les privilèges root.
