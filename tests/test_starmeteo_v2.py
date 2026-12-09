@@ -66,6 +66,15 @@ class ForecastTests(unittest.TestCase):
         self.assertIn("-norain", forecast_command)
         self.assertIn("-areaid:75", forecast_command)
 
+    def test_default_config_uses_portable_relative_binary_paths(self):
+        self.assertEqual(
+            self.config["paths"],
+            {"encoder": "bin/starmeteo", "pocsag": "bin/pocsag"},
+        )
+        validated = starmeteo_v2.validate_config(copy.deepcopy(self.config))
+        self.assertTrue(os.path.isabs(validated["paths"]["encoder"]))
+        self.assertTrue(os.path.isabs(validated["paths"]["pocsag"]))
+
     def test_transmitter_repeats_match_current_cron_installation(self):
         time_command = starmeteo_v2.pocsag_command(self.config, "time")
         forecast_command = starmeteo_v2.pocsag_command(self.config, "forecast")

@@ -199,8 +199,12 @@ def validate_config(config):
 
     for key in ("encoder", "pocsag"):
         path = config["paths"].get(key)
-        if not isinstance(path, str) or not os.path.isabs(path):
-            raise ConfigError("Le chemin {!r} doit être absolu".format(key))
+        if not isinstance(path, str) or not path:
+            raise ConfigError("Le chemin {!r} est requis".format(key))
+        if not os.path.isabs(path):
+            config["paths"][key] = os.path.normpath(
+                os.path.join(SCRIPT_DIR, path)
+            )
 
     if not isinstance(config.get("enabled"), bool):
         raise ConfigError("enabled doit être vrai ou faux")

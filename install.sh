@@ -2,8 +2,18 @@
 set -euo pipefail
 
 SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-INSTALL_DIR="${INSTALL_DIR:-/home/bastien/starmeteoV2}"
-OWNER="${STARMETEO_OWNER:-bastien:bastien}"
+TARGET_USER="${STARMETEO_USER:-${SUDO_USER:-}}"
+if [[ -z "${TARGET_USER}" || "${TARGET_USER}" == "root" ]]; then
+  TARGET_USER="$(stat -c '%U' "${SOURCE_DIR}")"
+fi
+TARGET_HOME="$(getent passwd "${TARGET_USER}" | cut -d: -f6)"
+if [[ -z "${TARGET_HOME}" || "${TARGET_HOME}" == "/" ]]; then
+  echo "Impossible de déterminer le dossier personnel de ${TARGET_USER}." >&2
+  exit 1
+fi
+TARGET_GROUP="$(id -gn "${TARGET_USER}")"
+INSTALL_DIR="${INSTALL_DIR:-${TARGET_HOME}/starmeteoV2}"
+OWNER="${STARMETEO_OWNER:-${TARGET_USER}:${TARGET_GROUP}}"
 VENDOR_RF_TOOLS="${SOURCE_DIR}/vendor/rf-tools"
 VENDOR_RPITX="${SOURCE_DIR}/vendor/rpitx"
 
@@ -42,8 +52,40 @@ fi
 chown -R "${OWNER}" "${INSTALL_DIR}/config.json" "${INSTALL_DIR}/config.default.json" \
   "${INSTALL_DIR}/starmeteo_v2.py" "${INSTALL_DIR}/tui.py"
 
-install -m 0644 "${SOURCE_DIR}/systemd/starmeteo-v2.service" \
-  /etc/systemd/system/starmeteo-v2.service
+python3 - "${SOURCE_DIR}/systemd/starmeteo-v2.service" \
+  /etc/systemd/system/starmeteo-v2.service "${INSTALL_DIR}" <<'PY'
+import sys
+
+source, target, install_dir = sys.argv[1:]
+with open(source, "r") as handle:
+    content = handle.read()
+content = content.replace("@INSTALL_DIR@", install_dir)
+with open(target, "w") as handle:
+    handle.write(content)
+PY
+chmod 0644 /etc/systemd/system/starmeteo-v2.service
+
+python3 - "${INSTALL_DIR}/config.json" "${INSTALL_DIR}" <<'PY'
+import json
+import os
+import sys
+import tempfile
+
+config_path, install_dir = sys.argv[1:]
+with open(config_path, "r") as handle:
+    config = json.load(handle)
+for key in ("encoder", "pocsag"):
+    path = config["paths"][key]
+    if not os.path.isabs(path):
+        config["paths"][key] = os.path.join(install_dir, path)
+temporary_path = config_path + ".tmp"
+with open(temporary_path, "w") as handle:
+    json.dump(config, handle, indent=2, ensure_ascii=False)
+    handle.write("\n")
+os.chmod(temporary_path, 0o640)
+os.replace(temporary_path, config_path)
+PY
+chown "${OWNER}" "${INSTALL_DIR}/config.json"
 ln -sfn "${INSTALL_DIR}/tui.py" /usr/local/bin/starmeteo-config
 systemctl daemon-reload
 systemctl enable --now starmeteo-v2.service

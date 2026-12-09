@@ -19,7 +19,7 @@
     "forecast_repeats": 4
   },
   "paths": {
-    "encoder": "/home/bastien/starmeteoV2/bin/starmeteo",
-    "pocsag": "/home/bastien/starmeteoV2/bin/pocsag"
+    "encoder": "bin/starmeteo",
+    "pocsag": "bin/pocsag"
   }
 }

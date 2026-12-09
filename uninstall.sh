@@ -1,7 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-INSTALL_DIR="${INSTALL_DIR:-/home/bastien/starmeteoV2}"
+SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TARGET_USER="${STARMETEO_USER:-${SUDO_USER:-}}"
+if [[ -z "${TARGET_USER}" || "${TARGET_USER}" == "root" ]]; then
+  TARGET_USER="$(stat -c '%U' "${SOURCE_DIR}")"
+fi
+TARGET_HOME="$(getent passwd "${TARGET_USER}" | cut -d: -f6)"
+if [[ -z "${TARGET_HOME}" || "${TARGET_HOME}" == "/" ]]; then
+  echo "Impossible de déterminer le dossier personnel de ${TARGET_USER}." >&2
+  exit 1
+fi
+INSTALL_DIR="${INSTALL_DIR:-${TARGET_HOME}/starmeteoV2}"
 SERVICE_NAME="starmeteo-v2.service"
 SERVICE_PATH="/etc/systemd/system/${SERVICE_NAME}"
 LAUNCHER="/usr/local/bin/starmeteo-config"
@@ -14,14 +24,13 @@ Usage: sudo ./uninstall.sh [--purge]
 Sans option :
   - arrête et désactive le service ;
   - supprime l'unité systemd et le lanceur /usr/local/bin/starmeteo-config ;
-  - conserve les sources et config dans /home/bastien/starmeteoV2.
+  - conserve les sources et config dans le dossier d'installation.
 
 Avec --purge :
   - effectue les opérations ci-dessus ;
-  - supprime aussi /home/bastien/starmeteoV2, binaires inclus.
+  - supprime aussi le dossier d'installation, binaires inclus.
 
-L'installation historique /home/bastien/starmeteo et son contenu ne sont
-jamais supprimés.
+Le dossier historique de l'utilisateur n'est jamais supprimé.
 EOF
 }
 
@@ -67,7 +76,7 @@ rm -f /tmp/starmeteo-update.lock
 if [[ "${PURGE}" -eq 1 ]]; then
   resolved_install_dir="$(readlink -f "${INSTALL_DIR}")"
   case "${resolved_install_dir}" in
-    /|/home|/home/bastien|/home/bastien/starmeteo)
+    /|/home|"${TARGET_HOME}"|"${TARGET_HOME}/starmeteo")
       echo "Refus de supprimer un dossier protégé: ${resolved_install_dir}" >&2
       exit 1
       ;;
