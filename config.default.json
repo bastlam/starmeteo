@@ -11,6 +11,9 @@
     "forecast": "0,1 * * * *",
     "pause_seconds": 3
   },
+  "logging": {
+    "last_transmission": "logs/last-transmission.log"
+  },
   "station": {
     "area_id": 75,
     "frequency_hz": 466206250,

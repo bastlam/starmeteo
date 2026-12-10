@@ -7,6 +7,21 @@ les émet avec `rpitx` et pilote l'ensemble via un service systemd.
 La planification est gérée directement par le service et reste configurable
 dans la TUI. Aucune entrée `crontab` n'est nécessaire.
 
+## Journaux
+
+Le journal systemd conserve uniquement les événements du service et une ligne
+résumée avec la date et les trames de chaque transmission :
+
+```sh
+journalctl -u starmeteo-v2.service
+```
+
+Le détail technique complet de la dernière transmission est conservé dans
+`logs/last-transmission.log`. Ce fichier est remplacé à chaque envoi et contient
+les commandes, la trame encodée, les prévisions et la sortie de `pocsag`.
+
+Dans `starmeteo-config`, utilisez la touche `9` pour le consulter.
+
 ## Câblage de l'antenne
 
 `rpitx` utilise le signal **GPIO 4**, soit la **broche physique 7** du

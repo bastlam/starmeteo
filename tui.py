@@ -13,6 +13,7 @@ from starmeteo_v2 import (
     ConfigError,
     DEFAULT_CONFIG_PATH,
     load_config,
+    read_last_transmission_log,
     save_config,
 )
 
@@ -58,6 +59,60 @@ def pause(screen, lines):
     screen.addnstr(height - 1, 0, "Appuyez sur une touche...", width - 1)
     screen.refresh()
     screen.getch()
+
+
+def view_text(screen, title, text):
+    offset = 0
+    while True:
+        height, width = screen.getmaxyx()
+        wrapped = []
+        for line in text.splitlines() or [""]:
+            wrapped.extend(
+                textwrap.wrap(
+                    line,
+                    max(20, width - 2),
+                    replace_whitespace=False,
+                    drop_whitespace=False,
+                )
+                or [""]
+            )
+        visible_lines = max(1, height - 3)
+        max_offset = max(0, len(wrapped) - visible_lines)
+        offset = min(offset, max_offset)
+
+        screen.clear()
+        screen.addnstr(0, 0, title, width - 1)
+        for row, line in enumerate(
+            wrapped[offset:offset + visible_lines], start=1
+        ):
+            screen.addnstr(row, 0, line, width - 1)
+        screen.addnstr(
+            height - 1,
+            0,
+            "Lignes {}-{}/{}  ↑/↓ PgUp/PgDn q: retour".format(
+                offset + 1,
+                min(offset + visible_lines, len(wrapped)),
+                len(wrapped),
+            ),
+            width - 1,
+        )
+        screen.refresh()
+
+        key = screen.getkey()
+        if key in ("q", "Q", "\n", "\r"):
+            return
+        if key == "KEY_DOWN":
+            offset = min(offset + 1, max_offset)
+        elif key == "KEY_UP":
+            offset = max(offset - 1, 0)
+        elif key == "KEY_NPAGE":
+            offset = min(offset + visible_lines, max_offset)
+        elif key == "KEY_PPAGE":
+            offset = max(offset - visible_lines, 0)
+        elif key == "KEY_HOME":
+            offset = 0
+        elif key == "KEY_END":
+            offset = max_offset
 
 
 def run_command(command, timeout=150):
@@ -154,6 +209,14 @@ def show_status(screen, config):
     ])
 
 
+def show_last_transmission(screen, config):
+    view_text(
+        screen,
+        "StarMeteo V2 - dernière transmission",
+        read_last_transmission_log(config),
+    )
+
+
 def preview(screen, frame_type):
     output = run_command([
         PYTHON, os.path.join(SCRIPT_DIR, "starmeteo_v2.py"),
@@ -196,6 +259,7 @@ def draw_menu(screen, config):
         "6  Prévisualiser les prévisions (sans RF)",
         "7  Émettre maintenant",
         "8  État du service et journal",
+        "9  Détails de la dernière transmission",
         "q  Quitter",
     ]
     height, width = screen.getmaxyx()
@@ -237,6 +301,8 @@ def main_loop(screen):
                     transmit_now(screen, choice)
             elif key == "8":
                 show_status(screen, config)
+            elif key == "9":
+                show_last_transmission(screen, config)
             elif key.lower() == "q":
                 return
         except (ValueError, KeyError, ConfigError) as exc:

@@ -10,6 +10,7 @@ import json
 import logging
 import os
 import re
+import shlex
 import signal
 import subprocess
 import sys
@@ -148,7 +149,7 @@ def read_default_config():
 def validate_config(config):
     if not isinstance(config, dict):
         raise ConfigError("La configuration JSON doit être un objet")
-    required_sections = ("location", "schedule", "station", "paths")
+    required_sections = ("location", "schedule", "logging", "station", "paths")
     for section in required_sections:
         if not isinstance(config.get(section), dict):
             raise ConfigError("Section de configuration manquante: {}".format(section))
@@ -205,6 +206,14 @@ def validate_config(config):
             config["paths"][key] = os.path.normpath(
                 os.path.join(SCRIPT_DIR, path)
             )
+
+    last_transmission = config["logging"].get("last_transmission")
+    if not isinstance(last_transmission, str) or not last_transmission:
+        raise ConfigError("Le chemin last_transmission est requis")
+    if not os.path.isabs(last_transmission):
+        config["logging"]["last_transmission"] = os.path.normpath(
+            os.path.join(SCRIPT_DIR, last_transmission)
+        )
 
     if not isinstance(config.get("enabled"), bool):
         raise ConfigError("enabled doit être vrai ou faux")
@@ -289,7 +298,7 @@ def fetch_weather(config, forecast_days=5):
     return data
 
 
-def forecast_arguments(weather, expected_days=5):
+def forecast_arguments(weather, expected_days=5, details=None):
     try:
         daily = weather["daily"]
         dates = daily["time"][:expected_days]
@@ -317,10 +326,13 @@ def forecast_arguments(weather, expected_days=5):
                 low, high, icon_hex, icon_hex, icon_hex, icon_hex, icon_hex
             )
         )
-        logging.info(
-            "Prévision %s: code=%s min=%s max=%s icône=0x%x",
-            date, weather_code, low, high, icon,
+        message = "Prévision {}: code={} min={} max={} icône=0x{:x}".format(
+            date, weather_code, low, high, icon
         )
+        if details is None:
+            logging.info("%s", message)
+        else:
+            details.append(message)
     return arguments
 
 
@@ -365,11 +377,13 @@ def pocsag_command(config, frame_type):
     ]
 
 
-def generate_frame(config, frame_type):
+def generate_frame(config, frame_type, details=None):
     require_executable(config["paths"]["encoder"], "Encodeur starmeteo")
     forecast_args = None
     if frame_type == "forecast":
-        forecast_args = forecast_arguments(fetch_weather(config), 5)
+        forecast_args = forecast_arguments(
+            fetch_weather(config), 5, details=details
+        )
     command = encoder_command(config, frame_type, forecast_args)
     environment = os.environ.copy()
     environment["TZ"] = config["location"]["timezone"]
@@ -396,13 +410,30 @@ def generate_frame(config, frame_type):
 
 
 def emit_frame(config, frame_type, dry_run=False):
-    frame, encoder = generate_frame(config, frame_type)
+    return emit_frame_with_details(config, frame_type, dry_run=dry_run)
+
+
+def emit_frame_with_details(config, frame_type, dry_run=False, details=None):
+    frame, encoder = generate_frame(config, frame_type, details=details)
     transmitter = pocsag_command(config, frame_type)
     if dry_run:
         logging.info("Encodeur: %s", " ".join(encoder))
         logging.info("Émetteur: %s", " ".join(transmitter))
         logging.info("Trame: %r", frame)
         return
+    if details is not None:
+        details.append("Type de trame: {}".format(frame_type))
+        details.append(
+            "Encodeur: {}".format(
+                " ".join(shlex.quote(argument) for argument in encoder)
+            )
+        )
+        details.append("Trame: {!r}".format(frame))
+        details.append(
+            "Transmetteur: {}".format(
+                " ".join(shlex.quote(argument) for argument in transmitter)
+            )
+        )
     require_executable(config["paths"]["pocsag"], "Transmetteur pocsag")
     try:
         result = subprocess.run(
@@ -413,36 +444,103 @@ def emit_frame(config, frame_type, dry_run=False):
             timeout=120,
         )
     except subprocess.TimeoutExpired:
+        if details is not None:
+            details.append("Erreur: délai dépassé pendant la transmission RF")
         raise RuntimeError("Délai dépassé pendant la transmission RF")
     if result.returncode != 0:
         detail = (
             result.stderr.decode("utf-8", "replace").strip()
             or result.stdout.decode("utf-8", "replace").strip()
         )
+        if details is not None:
+            details.append(detail)
         raise RuntimeError(
             "Transmission pocsag en échec (code {}): {}".format(
                 result.returncode, detail
             )
         )
-    if result.stdout:
-        logging.info(
-            "Sortie pocsag: %s",
-            result.stdout.decode("utf-8", "replace").strip(),
-        )
-    if result.stderr:
-        logging.warning(
-            "Journal pocsag: %s",
-            result.stderr.decode("utf-8", "replace").strip(),
-        )
+    stdout = result.stdout.decode("utf-8", "replace").strip()
+    stderr = result.stderr.decode("utf-8", "replace").strip()
+    if details is not None:
+        details.append("Code retour pocsag: {}".format(result.returncode))
+        details.append("Sortie pocsag:\n{}".format(stdout or "(aucune)"))
+        details.append("Journal pocsag:\n{}".format(stderr or "(aucun)"))
+
+
+def write_last_transmission_log(config, started_at, frame_types, details, success):
+    path = config["logging"]["last_transmission"]
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, mode=0o755, exist_ok=True)
+    content = [
+        "StarMeteo V2 - dernière transmission",
+        "Début: {}".format(started_at.strftime("%Y-%m-%d %H:%M:%S")),
+        "Trames: {}".format(", ".join(frame_types)),
+        "Résultat: {}".format("succès" if success else "échec"),
+        "",
+    ]
+    content.extend(details)
+    content.append("")
+    content.append("Fin: {}".format(datetime.datetime.now().strftime(
+        "%Y-%m-%d %H:%M:%S"
+    )))
+    temporary_path = path + ".tmp"
+    try:
+        with open(temporary_path, "w") as handle:
+            handle.write("\n".join(content))
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temporary_path, 0o644)
+        os.replace(temporary_path, path)
+    finally:
+        if os.path.exists(temporary_path):
+            os.unlink(temporary_path)
+
+
+def read_last_transmission_log(config):
+    path = config["logging"]["last_transmission"]
+    try:
+        with open(path, "r") as handle:
+            return handle.read()
+    except FileNotFoundError:
+        return "Aucune transmission détaillée n'a encore été enregistrée."
+    except OSError as exc:
+        return "Impossible de lire {}: {}".format(path, exc)
 
 
 def transmit(config, frame_types, dry_run=False):
     pause_seconds = config["schedule"]["pause_seconds"]
-    for index, frame_type in enumerate(frame_types):
-        logging.info("Traitement de la trame %s", frame_type)
-        emit_frame(config, frame_type, dry_run=dry_run)
-        if index + 1 < len(frame_types) and pause_seconds:
-            time.sleep(pause_seconds)
+    details = []
+    started_at = datetime.datetime.now()
+    try:
+        for index, frame_type in enumerate(frame_types):
+            if dry_run:
+                logging.info("Traitement de la trame %s", frame_type)
+            emit_frame_with_details(
+                config,
+                frame_type,
+                dry_run=dry_run,
+                details=None if dry_run else details,
+            )
+            if index + 1 < len(frame_types) and pause_seconds:
+                time.sleep(pause_seconds)
+    except Exception as exc:
+        if not dry_run:
+            details.append("Erreur: {}".format(exc))
+            write_last_transmission_log(
+                config, started_at, frame_types, details, success=False
+            )
+        raise
+    if not dry_run:
+        write_last_transmission_log(
+            config, started_at, frame_types, details, success=True
+        )
+        logging.info(
+            "Transmission du %s terminée: %s",
+            started_at.strftime("%Y-%m-%d %H:%M:%S"),
+            ", ".join(frame_types),
+        )
 
 
 def acquire_lock():

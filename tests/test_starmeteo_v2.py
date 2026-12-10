@@ -2,7 +2,9 @@ import copy
 import datetime
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 
 SOURCE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,6 +89,49 @@ class ForecastTests(unittest.TestCase):
         config["schedule"]["time"] = "70 * * * *"
         with self.assertRaises(starmeteo_v2.ConfigError):
             starmeteo_v2.validate_config(config)
+
+    def test_last_transmission_log_is_replaced_and_readable(self):
+        config = copy.deepcopy(self.config)
+        with tempfile.TemporaryDirectory() as directory:
+            config["logging"]["last_transmission"] = os.path.join(
+                directory, "last-transmission.log"
+            )
+            started = datetime.datetime(2026, 12, 10, 9, 40)
+            starmeteo_v2.write_last_transmission_log(
+                config, started, ("time",), ["première émission"], True
+            )
+            starmeteo_v2.write_last_transmission_log(
+                config, started, ("forecast",), ["dernière émission"], True
+            )
+            output = starmeteo_v2.read_last_transmission_log(config)
+            self.assertNotIn("première émission", output)
+            self.assertIn("dernière émission", output)
+            self.assertIn("Résultat: succès", output)
+            self.assertIn("Trames: forecast", output)
+
+    def test_transmit_keeps_detailed_output_out_of_service_log(self):
+        config = copy.deepcopy(self.config)
+        with tempfile.TemporaryDirectory() as directory:
+            config["logging"]["last_transmission"] = os.path.join(
+                directory, "last-transmission.log"
+            )
+
+            def fake_emit(_config, frame_type, dry_run=False, details=None):
+                details.append("Journal pocsag détaillé pour {}".format(frame_type))
+
+            with mock.patch(
+                "starmeteo_v2.emit_frame_with_details", side_effect=fake_emit
+            ):
+                with self.assertLogs(level="INFO") as captured:
+                    starmeteo_v2.transmit(config, ("time",))
+
+            service_log = "\n".join(captured.output)
+            self.assertNotIn("Journal pocsag", service_log)
+            self.assertIn("Transmission du", service_log)
+            self.assertIn(
+                "Journal pocsag détaillé",
+                starmeteo_v2.read_last_transmission_log(config),
+            )
 
 
 if __name__ == "__main__":

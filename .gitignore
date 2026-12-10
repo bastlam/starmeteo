@@ -7,3 +7,4 @@ vendor/rf-tools/build/starmeteo
 vendor/rpitx/src/librpitx/*.o
 vendor/rpitx/src/librpitx/*.a
 /pocsag
+/logs/
