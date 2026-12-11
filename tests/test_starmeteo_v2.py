@@ -109,6 +109,31 @@ class ForecastTests(unittest.TestCase):
             self.assertIn("Résultat: succès", output)
             self.assertIn("Trames: forecast", output)
 
+    @unittest.skipUnless(os.name == "posix", "permissions Unix requises")
+    def test_last_transmission_log_directory_is_readable_despite_umask(self):
+        config = copy.deepcopy(self.config)
+        with tempfile.TemporaryDirectory() as directory:
+            log_directory = os.path.join(directory, "logs")
+            config["logging"]["last_transmission"] = os.path.join(
+                log_directory, "last-transmission.log"
+            )
+            previous_umask = os.umask(0o027)
+            try:
+                starmeteo_v2.write_last_transmission_log(
+                    config,
+                    datetime.datetime(2026, 12, 11, 14, 45),
+                    ("time",),
+                    ["test permissions"],
+                    True,
+                )
+            finally:
+                os.umask(previous_umask)
+            self.assertEqual(os.stat(log_directory).st_mode & 0o777, 0o755)
+            self.assertEqual(
+                os.stat(config["logging"]["last_transmission"]).st_mode & 0o777,
+                0o644,
+            )
+
     def test_transmit_keeps_detailed_output_out_of_service_log(self):
         config = copy.deepcopy(self.config)
         with tempfile.TemporaryDirectory() as directory:

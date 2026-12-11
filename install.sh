@@ -51,6 +51,8 @@ if [[ ! -e "${INSTALL_DIR}/config.json" ]]; then
 fi
 chown -R "${OWNER}" "${INSTALL_DIR}/config.json" "${INSTALL_DIR}/config.default.json" \
   "${INSTALL_DIR}/starmeteo_v2.py" "${INSTALL_DIR}/tui.py"
+LOG_DIR="${INSTALL_DIR}/logs"
+install -d -m 0755 -o "${OWNER%%:*}" -g "${OWNER#*:}" "${LOG_DIR}"
 
 python3 - "${SOURCE_DIR}/systemd/starmeteo-v2.service" \
   /etc/systemd/system/starmeteo-v2.service "${INSTALL_DIR}" <<'PY'

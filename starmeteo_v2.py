@@ -472,6 +472,7 @@ def write_last_transmission_log(config, started_at, frame_types, details, succes
     directory = os.path.dirname(path)
     if directory:
         os.makedirs(directory, mode=0o755, exist_ok=True)
+        os.chmod(directory, 0o755)
     content = [
         "StarMeteo V2 - dernière transmission",
         "Début: {}".format(started_at.strftime("%Y-%m-%d %H:%M:%S")),
