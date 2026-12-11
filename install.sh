@@ -25,14 +25,20 @@ fi
 install -d -m 0755 "${INSTALL_DIR}/bin"
 echo "Compilation de l'encodeur rf-tools épinglé..."
 make -C "${VENDOR_RF_TOOLS}/build" -B starmeteo
-echo "Compilation du transmetteur rpitx épinglé..."
-make -C "${VENDOR_RPITX}/src/librpitx" -B librpitx
-"${CXX:-c++}" -std=c++11 -Wall -O3 -Wno-unused-variable \
-  -I"${VENDOR_RPITX}/src" \
-  -o "${SOURCE_DIR}/pocsag" \
-  "${VENDOR_RPITX}/src/pocsag/pocsag.cpp" \
-  "${VENDOR_RPITX}/src/librpitx/librpitx.a" \
-  -lm -lrt -lpthread
+SYSTEM_POCSAG="${SYSTEM_POCSAG:-/usr/local/bin/pocsag}"
+if [[ -x "${SYSTEM_POCSAG}" ]]; then
+  echo "Utilisation du transmetteur rpitx installé: ${SYSTEM_POCSAG}"
+  install -m 0755 "${SYSTEM_POCSAG}" "${SOURCE_DIR}/pocsag"
+else
+  echo "Compilation du transmetteur rpitx épinglé..."
+  make -C "${VENDOR_RPITX}/src/librpitx" -B librpitx
+  "${CXX:-c++}" -std=c++11 -Wall -O3 -Wno-unused-variable \
+    -I"${VENDOR_RPITX}/src" \
+    -o "${SOURCE_DIR}/pocsag" \
+    "${VENDOR_RPITX}/src/pocsag/pocsag.cpp" \
+    "${VENDOR_RPITX}/src/librpitx/librpitx.a" \
+    -lm -lrt -lpthread
+fi
 install -m 0755 "${VENDOR_RF_TOOLS}/build/starmeteo" "${INSTALL_DIR}/bin/starmeteo"
 install -m 0755 "${SOURCE_DIR}/pocsag" "${INSTALL_DIR}/bin/pocsag"
 rm -f "${SOURCE_DIR}/pocsag"

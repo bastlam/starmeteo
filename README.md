@@ -59,7 +59,8 @@ L'installation :
 
 1. compile l'encodeur `starmeteo` depuis la version de `jfdelnero/rf-tools`
    épinglée dans `vendor/rf-tools` ;
-2. compile `pocsag` et `librpitx` depuis les versions rpitx épinglées ;
+2. utilise le binaire `pocsag` installé par rpitx lorsqu'il est disponible,
+   sinon compile `pocsag` et `librpitx` depuis les versions épinglées ;
 3. crée `config.json` uniquement s'il n'existe pas ;
 4. active le service systemd `starmeteo-v2.service`, qui assure seul la
    planification automatique sans entrée crontab.
