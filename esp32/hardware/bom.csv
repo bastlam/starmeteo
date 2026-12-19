@@ -1,0 +1,20 @@
+Ref,Valeur,Boîtier,Description
+U1,ESP32-WROOM-32E (4 Mo),module,Microcontrôleur Wi-Fi
+U2,AP2112K-3.3,SOT-23-5,Régulateur LDO 3V3 600 mA
+U3,CP2102N-A02-GQFN24,QFN-24,Pont USB-UART (ou CH340C)
+U4,SX1278 Ra-02 (ou RFM98W),module 16 x 17 mm,Émetteur FSK 137-525 MHz (variante : CC1101 433 MHz au même emplacement)
+J1,USB-C 16 broches (alim + données USB 2.0),CMS,Connecteur USB
+J2,SMA femelle bord de carte,CMS,Sortie antenne
+L1,27 nH (précision 2 %),0402,Filtre passe-bas
+C7;C8,5.6 pF C0G,0402,Filtre passe-bas
+C1;C2;C6;C4,10 µF X5R,0805,Découplage
+C3;C5,100 nF X7R,0402,Découplage
+C9,1 µF,0402,Délai EN de l'ESP32
+Q1;Q2,MMBT3904,SOT-23,Auto-reset (DTR/RTS)
+R1;R2,10 k,0402,Rappel EN / IO0
+R3;R4,5.1 k,0402,CC1/CC2 USB-C
+R5,1 k,0402,LED TX
+D1,LED verte,0603,Témoin d'émission
+SW1,Bouton tactile,CMS,Émission manuelle (GPIO4)
+SW2;SW3,Boutons tactiles,CMS,RESET (EN) et BOOT (IO0)
+D2,USBLC6-2SC6,SOT-23-6,Protection ESD USB

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="monospace" font-size="12">
+  <rect width="1100" height="720" fill="#fff"/>
+  <text x="20" y="26" font-size="16" font-weight="bold">StarMeteo ESP32 - schéma de principe (rev A)</text>
+
+  <!-- Alimentation -->
+  <rect x="20" y="60" width="150" height="90" fill="none" stroke="#000"/>
+  <text x="30" y="80" font-weight="bold">J1 USB-C</text>
+  <text x="30" y="100">VBUS</text><text x="30" y="118">D+ / D-</text><text x="30" y="136">CC1,CC2 -&gt; 5k1 -&gt; GND</text>
+  <line x1="170" y1="100" x2="230" y2="100" stroke="#c00"/>
+  <text x="172" y="94" fill="#c00">+5V</text>
+  <rect x="230" y="70" width="120" height="60" fill="none" stroke="#000"/>
+  <text x="240" y="90" font-weight="bold">U2 AP2112K-3.3</text>
+  <text x="240" y="108">IN  EN  OUT</text>
+  <text x="240" y="124">C1 10µF / C2 10µF</text>
+  <line x1="350" y1="100" x2="420" y2="100" stroke="#c00"/>
+  <text x="365" y="94" fill="#c00">+3V3</text>
+  <line x1="420" y1="100" x2="420" y2="670" stroke="#c00"/>
+  <text x="426" y="660" fill="#c00">rail +3V3</text>
+
+  <!-- USB série -->
+  <rect x="20" y="200" width="170" height="110" fill="none" stroke="#000"/>
+  <text x="30" y="220" font-weight="bold">U3 CP2102N (QFN-24)</text>
+  <text x="30" y="240">D+/D- &lt;- J1</text>
+  <text x="30" y="258">TXD -&gt; ESP32 U0RXD (GPIO3)</text>
+  <text x="30" y="276">RXD &lt;- ESP32 U0TXD (GPIO1)</text>
+  <text x="30" y="294">DTR/RTS -&gt; Q1/Q2 -&gt; EN, IO0</text>
+
+  <!-- ESP32 -->
+  <rect x="470" y="60" width="240" height="330" fill="#eef" stroke="#000"/>
+  <text x="480" y="82" font-weight="bold">U1 ESP32-WROOM-32E</text>
+  <text x="480" y="108">3V3 (broche 2) , GND (1,15,38,39)</text>
+  <text x="480" y="130">EN  : R 10k -&gt; 3V3, C 1µF -&gt; GND, Q1</text>
+  <text x="480" y="152">IO0 : R 10k -&gt; 3V3, Q2 (boot)</text>
+  <text x="480" y="180">GPIO18 (VSPI SCK)  --- SCK</text>
+  <text x="480" y="198">GPIO19 (VSPI MISO) --- MISO</text>
+  <text x="480" y="216">GPIO23 (VSPI MOSI) --- MOSI</text>
+  <text x="480" y="234">GPIO5  (CS)        --- NSS</text>
+  <text x="480" y="252">GPIO14             --- RESET</text>
+  <text x="480" y="270">GPIO26             --- DIO0</text>
+  <text x="480" y="288">GPIO33             --- DIO1</text>
+  <text x="480" y="320">GPIO2  -&gt; R 1k -&gt; D1 (LED TX) -&gt; GND</text>
+  <text x="480" y="338">GPIO4  &lt;- SW1 -&gt; GND (pull-up interne)</text>
+  <text x="480" y="368">C3,C4 : 100nF + 10µF près de 3V3</text>
+
+  <!-- SX1278 -->
+  <rect x="780" y="140" width="290" height="200" fill="#efe" stroke="#000"/>
+  <text x="790" y="162" font-weight="bold">U4 SX1278 (Ra-02) ou CC1101, 3,3 V</text>
+  <text x="790" y="186">3.3V, GND (x3) ; C5 100nF + C6 10µF</text>
+  <text x="790" y="204">SCK / MISO / MOSI / NSS / RESET</text>
+  <text x="790" y="222">DIO0, DIO1 (CC1101: GDO0, GDO2 ; CSN=NSS)</text>
+  <text x="790" y="250">ANT -&gt; filtre passe-bas Z1 (CLC) -&gt; J2</text>
+  <text x="790" y="280">Note : la commutation de fréquence FSK</text>
+  <text x="790" y="296">est faite par SPI (RadioLib) : pas de</text>
+  <text x="790" y="312">fil DATA/DIO2 nécessaire.</text>
+  <line x1="710" y1="200" x2="780" y2="200" stroke="#06c"/>
+  <text x="722" y="194" fill="#06c">SPI+ctrl</text>
+
+  <!-- Filtre et antenne -->
+  <text x="780" y="420" font-weight="bold">Filtre passe-bas 3 pôles (Butterworth, fc ~ 550 MHz, 50 ohms)</text>
+  <line x1="780" y1="470" x2="1060" y2="470" stroke="#000"/>
+  <text x="780" y="460">ANT (U4)</text>
+  <line x1="830" y1="470" x2="830" y2="520" stroke="#000"/><text x="800" y="540">C7 5,6pF</text>
+  <rect x="880" y="458" width="60" height="24" fill="none" stroke="#000"/><text x="888" y="474">L1 27nH</text>
+  <line x1="980" y1="470" x2="980" y2="520" stroke="#000"/><text x="950" y="540">C8 5,6pF</text>
+  <text x="780" y="570">C7/C8 vers GND, pistes 50 ohms (microruban coplanaire)</text>
+  <rect x="1040" y="455" width="40" height="30" fill="none" stroke="#000"/>
+  <text x="1040" y="450">J2 SMA</text>
+  <text x="780" y="600">Antenne quart d'onde ~ 15,5 cm (466 MHz) ou hélicoïdale 433/470 MHz</text>
+</svg>
