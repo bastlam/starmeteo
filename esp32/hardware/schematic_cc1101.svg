@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 900" font-family="monospace">
+<rect width="1300" height="900" fill="#fff"/>
+<text x="20" y="28" font-size="17" text-anchor="start" fill="#000" font-weight="bold">StarMeteo ESP32 + CC1101 (module 433 MHz, 3,3 V) - schéma électrique rev A</text>
+<text x="20" y="48" font-size="11" text-anchor="start" fill="#000">Rouge = +3V3 / +5V, bleu = SPI, vert = RF 50 ohms, noir = signaux. Tous les symboles de masse sont reliés (plan GND).</text>
+<rect x="20" y="80" width="140" height="120" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="30" y="98" font-size="12" text-anchor="start" fill="#000" font-weight="bold">J1 USB-C</text>
+<text x="30" y="118" font-size="11" text-anchor="start" fill="#000">VBUS (A4,B9)</text>
+<text x="30" y="133" font-size="11" text-anchor="start" fill="#000">D+ (A6,B6)</text>
+<text x="30" y="148" font-size="11" text-anchor="start" fill="#000">D- (A7,B7)</text>
+<text x="30" y="163" font-size="11" text-anchor="start" fill="#000">CC1 (A5)</text>
+<text x="30" y="178" font-size="11" text-anchor="start" fill="#000">CC2 (B5)</text>
+<text x="30" y="193" font-size="11" text-anchor="start" fill="#000">GND (A1,B12)</text>
+<line x1="160" y1="114" x2="230" y2="114" stroke="#c00" stroke-width="2"/>
+<text x="166" y="108" font-size="11" text-anchor="start" fill="#c00">+5V</text>
+<circle cx="190" cy="114" r="3.5" fill="#000"/>
+<line x1="190" y1="114" x2="190" y2="130" stroke="#c00" stroke-width="1.5"/>
+<line x1="190" y1="130" x2="190" y2="144" stroke="#000" stroke-width="1.5"/>
+<line x1="180" y1="144" x2="200" y2="144" stroke="#000" stroke-width="2.5"/>
+<line x1="180" y1="150" x2="200" y2="150" stroke="#000" stroke-width="2.5"/>
+<line x1="190" y1="150" x2="190" y2="164" stroke="#000" stroke-width="1.5"/>
+<line x1="190" y1="164" x2="190" y2="172" stroke="#000" stroke-width="1.5"/>
+<line x1="180" y1="172" x2="200" y2="172" stroke="#000" stroke-width="1.5"/>
+<line x1="184" y1="177" x2="196" y2="177" stroke="#000" stroke-width="1.5"/>
+<line x1="188" y1="182" x2="192" y2="182" stroke="#000" stroke-width="1.5"/>
+<text x="204" y="144" font-size="11" text-anchor="start" fill="#000" font-weight="bold">C1</text>
+<text x="204" y="158" font-size="11" text-anchor="start" fill="#000">10uF</text>
+<text x="30" y="218" font-size="10" text-anchor="start" fill="#000">CC1, CC2 -&gt; R3, R4 (5k1) -&gt; GND</text>
+<text x="30" y="234" font-size="10" text-anchor="start" fill="#000">D+/D- via D2 USBLC6-2SC6 vers U3</text>
+<rect x="230" y="90" width="130" height="70" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="240" y="108" font-size="12" text-anchor="start" fill="#000" font-weight="bold">U2 AP2112K-3.3</text>
+<text x="240" y="128" font-size="11" text-anchor="start" fill="#000">IN(1)+EN(3)  OUT(5)</text>
+<text x="240" y="146" font-size="11" text-anchor="start" fill="#000">GND(2)</text>
+<line x1="295" y1="160" x2="295" y2="168" stroke="#000" stroke-width="1.5"/>
+<line x1="285" y1="168" x2="305" y2="168" stroke="#000" stroke-width="1.5"/>
+<line x1="289" y1="173" x2="301" y2="173" stroke="#000" stroke-width="1.5"/>
+<line x1="293" y1="178" x2="297" y2="178" stroke="#000" stroke-width="1.5"/>
+<line x1="360" y1="114" x2="430" y2="114" stroke="#c00" stroke-width="2"/>
+<text x="372" y="108" font-size="11" text-anchor="start" fill="#c00" font-weight="bold">+3V3</text>
+<circle cx="395" cy="114" r="3.5" fill="#000"/>
+<line x1="395" y1="114" x2="395" y2="130" stroke="#c00" stroke-width="1.5"/>
+<line x1="395" y1="130" x2="395" y2="144" stroke="#000" stroke-width="1.5"/>
+<line x1="385" y1="144" x2="405" y2="144" stroke="#000" stroke-width="2.5"/>
+<line x1="385" y1="150" x2="405" y2="150" stroke="#000" stroke-width="2.5"/>
+<line x1="395" y1="150" x2="395" y2="164" stroke="#000" stroke-width="1.5"/>
+<line x1="395" y1="164" x2="395" y2="172" stroke="#000" stroke-width="1.5"/>
+<line x1="385" y1="172" x2="405" y2="172" stroke="#000" stroke-width="1.5"/>
+<line x1="389" y1="177" x2="401" y2="177" stroke="#000" stroke-width="1.5"/>
+<line x1="393" y1="182" x2="397" y2="182" stroke="#000" stroke-width="1.5"/>
+<text x="409" y="144" font-size="11" text-anchor="start" fill="#000" font-weight="bold">C2</text>
+<text x="409" y="158" font-size="11" text-anchor="start" fill="#000">10uF</text>
+<line x1="430" y1="114" x2="430" y2="830" stroke="#c00" stroke-width="2"/>
+<text x="436" y="826" font-size="11" text-anchor="start" fill="#c00">rail +3V3</text>
+<rect x="20" y="270" width="230" height="150" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="30" y="288" font-size="12" text-anchor="start" fill="#000" font-weight="bold">U3 CP2102N (QFN-24)</text>
+<text x="30" y="308" font-size="10" text-anchor="start" fill="#000">VDD, REGIN &lt;- +3V3 (C3 100nF)</text>
+<text x="30" y="326" font-size="10" text-anchor="start" fill="#000">D+ / D- &lt;- J1 (via D2)</text>
+<text x="30" y="344" font-size="10" text-anchor="start" fill="#000">TXD -&gt; U1 RXD0 (GPIO3)</text>
+<text x="30" y="362" font-size="10" text-anchor="start" fill="#000">RXD &lt;- U1 TXD0 (GPIO1)</text>
+<text x="30" y="380" font-size="10" text-anchor="start" fill="#000">DTR -&gt; Q1 -&gt; EN</text>
+<text x="30" y="398" font-size="10" text-anchor="start" fill="#000">RTS -&gt; Q2 -&gt; IO0</text>
+<text x="20" y="445" font-size="10" text-anchor="start" fill="#000">Auto-reset : Q1/Q2 MMBT3904 (R 10k en base)</text>
+<rect x="480" y="80" width="260" height="640" fill="#eef" stroke="#000" stroke-width="1.5"/>
+<text x="490" y="100" font-size="13" text-anchor="start" fill="#000" font-weight="bold">U1 ESP32-WROOM-32E</text>
+<text x="490" y="118" font-size="11" text-anchor="start" fill="#000">GND (1,15,38,39)</text>
+<line x1="430" y1="136" x2="480" y2="136" stroke="#c00" stroke-width="2"/>
+<circle cx="430" cy="136" r="3.5" fill="#000"/>
+<text x="488" y="140" font-size="11" text-anchor="start" fill="#000">3V3 (2)</text>
+<text x="488" y="625" font-size="10" text-anchor="start" fill="#000">EN (3) : R1 10k-&gt;3V3, C9 1uF-&gt;GND,</text>
+<text x="488" y="639" font-size="10" text-anchor="start" fill="#000">        SW2 RESET, collecteur Q1</text>
+<text x="488" y="657" font-size="10" text-anchor="start" fill="#000">GPIO0 (25) : R2 10k-&gt;3V3, SW3 BOOT,</text>
+<text x="488" y="671" font-size="10" text-anchor="start" fill="#000">        collecteur Q2</text>
+<text x="488" y="687" font-size="10" text-anchor="start" fill="#000">C4 10uF + C5 100nF près de 3V3 (2)</text>
+<rect x="920" y="130" width="230" height="320" fill="#efe" stroke="#000" stroke-width="1.5"/>
+<text x="930" y="152" font-size="12" text-anchor="start" fill="#000" font-weight="bold">U4 module CC1101</text>
+<text x="930" y="484" font-size="10" text-anchor="start" fill="#000">(433 MHz, 8 broches)</text>
+<line x1="740" y1="190" x2="920" y2="190" stroke="#06c" stroke-width="2"/>
+<text x="732" y="194" font-size="11" text-anchor="end" fill="#000">GPIO18 (SCK)</text>
+<text x="928" y="194" font-size="11" text-anchor="start" fill="#000">SCK</text>
+<line x1="740" y1="230" x2="920" y2="230" stroke="#06c" stroke-width="2"/>
+<text x="732" y="234" font-size="11" text-anchor="end" fill="#000">GPIO19 (MISO)</text>
+<text x="928" y="234" font-size="11" text-anchor="start" fill="#000">SO (MISO)</text>
+<line x1="740" y1="270" x2="920" y2="270" stroke="#06c" stroke-width="2"/>
+<text x="732" y="274" font-size="11" text-anchor="end" fill="#000">GPIO23 (MOSI)</text>
+<text x="928" y="274" font-size="11" text-anchor="start" fill="#000">SI (MOSI)</text>
+<line x1="740" y1="310" x2="920" y2="310" stroke="#06c" stroke-width="2"/>
+<text x="732" y="314" font-size="11" text-anchor="end" fill="#000">GPIO5 (CS)</text>
+<text x="928" y="314" font-size="11" text-anchor="start" fill="#000">CSN</text>
+<line x1="740" y1="350" x2="920" y2="350" stroke="#06c" stroke-width="2"/>
+<text x="732" y="354" font-size="11" text-anchor="end" fill="#000">GPIO26</text>
+<text x="928" y="354" font-size="11" text-anchor="start" fill="#000">GDO0</text>
+<line x1="740" y1="390" x2="920" y2="390" stroke="#06c" stroke-width="2"/>
+<text x="732" y="394" font-size="11" text-anchor="end" fill="#000">GPIO33</text>
+<text x="928" y="394" font-size="11" text-anchor="start" fill="#000">GDO2</text>
+<text x="748" y="184" font-size="10" text-anchor="start" fill="#06c">SPI VSPI + GDO0/GDO2</text>
+<line x1="430" y1="114" x2="430" y2="66" stroke="#c00" stroke-width="2"/>
+<line x1="430" y1="66" x2="860" y2="66" stroke="#c00" stroke-width="2"/>
+<line x1="860" y1="66" x2="860" y2="160" stroke="#c00" stroke-width="2"/>
+<line x1="860" y1="160" x2="920" y2="160" stroke="#c00" stroke-width="2"/>
+<text x="928" y="164" font-size="11" text-anchor="start" fill="#000">VCC</text>
+<circle cx="860" cy="100" r="3.5" fill="#000"/>
+<line x1="860" y1="100" x2="890" y2="100" stroke="#c00" stroke-width="1.5"/>
+<line x1="890" y1="100" x2="890" y2="114" stroke="#000" stroke-width="1.5"/>
+<line x1="880" y1="114" x2="900" y2="114" stroke="#000" stroke-width="2.5"/>
+<line x1="880" y1="120" x2="900" y2="120" stroke="#000" stroke-width="2.5"/>
+<line x1="890" y1="120" x2="890" y2="134" stroke="#000" stroke-width="1.5"/>
+<line x1="890" y1="134" x2="890" y2="142" stroke="#000" stroke-width="1.5"/>
+<line x1="880" y1="142" x2="900" y2="142" stroke="#000" stroke-width="1.5"/>
+<line x1="884" y1="147" x2="896" y2="147" stroke="#000" stroke-width="1.5"/>
+<line x1="888" y1="152" x2="892" y2="152" stroke="#000" stroke-width="1.5"/>
+<text x="904" y="114" font-size="11" text-anchor="start" fill="#000" font-weight="bold">C6</text>
+<text x="904" y="128" font-size="11" text-anchor="start" fill="#000">100nF</text>
+<line x1="920" y1="430" x2="890" y2="430" stroke="#000" stroke-width="1.5"/>
+<line x1="890" y1="430" x2="890" y2="438" stroke="#000" stroke-width="1.5"/>
+<line x1="880" y1="438" x2="900" y2="438" stroke="#000" stroke-width="1.5"/>
+<line x1="884" y1="443" x2="896" y2="443" stroke="#000" stroke-width="1.5"/>
+<line x1="888" y1="448" x2="892" y2="448" stroke="#000" stroke-width="1.5"/>
+<text x="928" y="426" font-size="11" text-anchor="start" fill="#000">GND</text>
+<text x="920" y="500" font-size="10" text-anchor="start" fill="#000">Pas de broche RESET : GPIO14 libre</text>
+<text x="732" y="484" font-size="11" text-anchor="end" fill="#000">GPIO2</text>
+<line x1="740" y1="480" x2="770" y2="480" stroke="#000" stroke-width="1.5"/>
+<rect x="770" y="474" width="40" height="12" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="790.0" y="468" font-size="11" text-anchor="middle" fill="#000">R5 1k</text>
+<line x1="810" y1="480" x2="830" y2="480" stroke="#000" stroke-width="1.5"/>
+<polygon points="830,470 830,490 848,480" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="848" y1="470" x2="848" y2="490" stroke="#000" stroke-width="1.5"/>
+<line x1="848" y1="480" x2="875" y2="480" stroke="#000" stroke-width="1.5"/>
+<line x1="875" y1="480" x2="875" y2="488" stroke="#000" stroke-width="1.5"/>
+<line x1="865" y1="488" x2="885" y2="488" stroke="#000" stroke-width="1.5"/>
+<line x1="869" y1="493" x2="881" y2="493" stroke="#000" stroke-width="1.5"/>
+<line x1="873" y1="498" x2="877" y2="498" stroke="#000" stroke-width="1.5"/>
+<text x="822" y="460" font-size="11" text-anchor="start" fill="#000">D1 LED TX</text>
+<text x="732" y="544" font-size="11" text-anchor="end" fill="#000">GPIO4</text>
+<line x1="740" y1="540" x2="800" y2="540" stroke="#000" stroke-width="1.5"/>
+<rect x="800" y="530" width="40" height="20" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="800" y="522" font-size="10" text-anchor="start" fill="#000">SW1 émission</text>
+<line x1="840" y1="540" x2="875" y2="540" stroke="#000" stroke-width="1.5"/>
+<line x1="875" y1="540" x2="875" y2="548" stroke="#000" stroke-width="1.5"/>
+<line x1="865" y1="548" x2="885" y2="548" stroke="#000" stroke-width="1.5"/>
+<line x1="869" y1="553" x2="881" y2="553" stroke="#000" stroke-width="1.5"/>
+<line x1="873" y1="558" x2="877" y2="558" stroke="#000" stroke-width="1.5"/>
+<text x="732" y="604" font-size="11" text-anchor="end" fill="#000">GPIO1 / GPIO3</text>
+<text x="748" y="604" font-size="11" text-anchor="start" fill="#000">-&gt; U3 (UART0)</text>
+<text x="930" y="530" font-size="11" text-anchor="start" fill="#000" font-weight="bold">Z1 : passe-bas 3 pôles, fc ~550 MHz, 50 ohms</text>
+<text x="1040" y="466" font-size="11" text-anchor="start" fill="#0a0" font-weight="bold">ANT</text>
+<line x1="1035" y1="450" x2="1035" y2="590" stroke="#0a0" stroke-width="2"/>
+<circle cx="1035" cy="590" r="3.5" fill="#000"/>
+<line x1="1035" y1="590" x2="1035" y2="604" stroke="#000" stroke-width="1.5"/>
+<line x1="1025" y1="604" x2="1045" y2="604" stroke="#000" stroke-width="2.5"/>
+<line x1="1025" y1="610" x2="1045" y2="610" stroke="#000" stroke-width="2.5"/>
+<line x1="1035" y1="610" x2="1035" y2="624" stroke="#000" stroke-width="1.5"/>
+<line x1="1035" y1="624" x2="1035" y2="632" stroke="#000" stroke-width="1.5"/>
+<line x1="1025" y1="632" x2="1045" y2="632" stroke="#000" stroke-width="1.5"/>
+<line x1="1029" y1="637" x2="1041" y2="637" stroke="#000" stroke-width="1.5"/>
+<line x1="1033" y1="642" x2="1037" y2="642" stroke="#000" stroke-width="1.5"/>
+<text x="1049" y="604" font-size="11" text-anchor="start" fill="#000" font-weight="bold">C7</text>
+<text x="1049" y="618" font-size="11" text-anchor="start" fill="#000">5,6pF</text>
+<line x1="1035" y1="590" x2="1075" y2="590" stroke="#0a0" stroke-width="2"/>
+<rect x="1075" y="582" width="70" height="16" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="1110" y="576" font-size="11" text-anchor="middle" fill="#000" font-weight="bold">L1 27nH</text>
+<line x1="1145" y1="590" x2="1205" y2="590" stroke="#0a0" stroke-width="2"/>
+<circle cx="1175" cy="590" r="3.5" fill="#000"/>
+<line x1="1175" y1="590" x2="1175" y2="590" stroke="#000" stroke-width="1.5"/>
+<line x1="1175" y1="590" x2="1175" y2="604" stroke="#000" stroke-width="1.5"/>
+<line x1="1165" y1="604" x2="1185" y2="604" stroke="#000" stroke-width="2.5"/>
+<line x1="1165" y1="610" x2="1185" y2="610" stroke="#000" stroke-width="2.5"/>
+<line x1="1175" y1="610" x2="1175" y2="624" stroke="#000" stroke-width="1.5"/>
+<line x1="1175" y1="624" x2="1175" y2="632" stroke="#000" stroke-width="1.5"/>
+<line x1="1165" y1="632" x2="1185" y2="632" stroke="#000" stroke-width="1.5"/>
+<line x1="1169" y1="637" x2="1181" y2="637" stroke="#000" stroke-width="1.5"/>
+<line x1="1173" y1="642" x2="1177" y2="642" stroke="#000" stroke-width="1.5"/>
+<text x="1189" y="604" font-size="11" text-anchor="start" fill="#000" font-weight="bold">C8</text>
+<text x="1189" y="618" font-size="11" text-anchor="start" fill="#000">5,6pF</text>
+<circle cx="1215" cy="590" r="9" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="1205" y1="590" x2="1206" y2="590" stroke="#0a0" stroke-width="2"/>
+<text x="1195" y="572" font-size="11" text-anchor="start" fill="#000" font-weight="bold">J2 SMA</text>
+<text x="880" y="670" font-size="10" text-anchor="start" fill="#000">Pistes RF 50 ohms courtes ; antenne 1/4 onde ~15,5 cm.</text>
+<text x="880" y="686" font-size="10" text-anchor="start" fill="#000">Module avec connecteur d'antenne : Z1 optionnel</text>
+<text x="880" y="702" font-size="10" text-anchor="start" fill="#000">(L1 = 0 ohm, C7/C8 non montés).</text>
+</svg>
