@@ -16,19 +16,15 @@
 
 using namespace starmeteo;
 
-#if RADIO_CHIP == RADIO_CC1101
-CC1101 radio = new Module(PIN_LORA_NSS, PIN_LORA_DIO0, RADIOLIB_NC,
-                          PIN_LORA_DIO1);
-#else
 SX1278 radio = new Module(PIN_LORA_NSS, PIN_LORA_DIO0, PIN_LORA_RST,
                           PIN_LORA_DIO1);
-#endif
 PagerClient pager(&radio);
 
 enum FrameType { FRAME_TIME, FRAME_FORECAST };
 
 static Settings settings;
 static bool apMode = false;
+static bool radioReady = false;
 
 static bool due(uint64_t mask, int value) { return (mask >> value) & 1; }
 
@@ -71,15 +67,24 @@ static bool fetchForecast(DayForecast days[FORECAST_DAYS]) {
       JsonArray maxs = doc["daily"]["temperature_2m_max"];
       if (codes.size() >= FORECAST_DAYS && mins.size() >= FORECAST_DAYS &&
           maxs.size() >= FORECAST_DAYS) {
+        ok = true;
         for (size_t i = 0; i < FORECAST_DAYS; i++) {
-          days[i].low = (int8_t)lroundf(mins[i].as<float>());
-          days[i].high = (int8_t)lroundf(maxs[i].as<float>());
+          if (!codes[i].is<int>() || !mins[i].is<float>() ||
+              !maxs[i].is<float>() || !isfinite(mins[i].as<float>()) ||
+              !isfinite(maxs[i].as<float>())) {
+            Serial.println("Prévisions Open-Meteo incomplètes ou invalides");
+            ok = false;
+            break;
+          }
+          const float low = fmaxf(-40, fminf(59, mins[i].as<float>()));
+          const float high = fmaxf(-40, fminf(59, maxs[i].as<float>()));
+          days[i].low = (int8_t)lroundf(low);
+          days[i].high = (int8_t)lroundf(high);
           days[i].picto = pictoFromWmoCode(codes[i].as<int>());
           Serial.printf("J+%u: code=%d min=%d max=%d icone=0x%02x\n",
                         (unsigned)i, codes[i].as<int>(), days[i].low,
                         days[i].high, days[i].picto);
         }
-        ok = true;
       }
     }
   }
@@ -100,14 +105,13 @@ static bool buildFrame(FrameType type, char *out, size_t size) {
 }
 
 static bool initRadio() {
+  if (!validRadioSettings(settings.frequencyMHz, settings.powerDbm)) {
+    Serial.println("Configuration radio incompatible avec le module sélectionné");
+    return false;
+  }
   SPI.begin(PIN_LORA_SCK, PIN_LORA_MISO, PIN_LORA_MOSI, PIN_LORA_NSS);
-#if RADIO_CHIP == RADIO_CC1101
-  int state = radio.begin(settings.frequencyMHz, BAUD_RATE / 1000.0f, 4.5f,
-                          135.0f, settings.powerDbm, 16);
-#else
   int state = radio.beginFSK(settings.frequencyMHz, BAUD_RATE / 1000.0f, 4.5f,
                              125.0f, settings.powerDbm, 16);
-#endif
   if (state != RADIOLIB_ERR_NONE) {
     Serial.printf("Radio init KO (%d)\n", state);
     return false;
@@ -121,6 +125,10 @@ static bool initRadio() {
 }
 
 static void transmit(FrameType type, bool dryRun) {
+  if (!dryRun && !radioReady) {
+    Serial.println("Émission impossible : radio non initialisée");
+    return;
+  }
   char frame[MAX_FRAME_CHARS];
   if (!buildFrame(type, frame, sizeof(frame))) {
     Serial.println("Génération de la trame impossible");
@@ -171,8 +179,10 @@ void setup() {
   if (MDNS.begin("starmeteo")) MDNS.addService("http", "tcp", 80);
   Serial.printf("Configuration : http://starmeteo.local/ ou http://%s/\n",
                 WiFi.localIP().toString().c_str());
-  while (!syncClock()) Serial.println("NTP indisponible, nouvel essai");
-  while (!initRadio()) delay(5000);
+  if (!syncClock()) Serial.println("NTP indisponible ; synchronisation en attente");
+  radioReady = initRadio();
+  webRadioReady = radioReady;
+  if (!radioReady) Serial.println("Corriger la configuration radio puis redémarrer");
 }
 
 void loop() {
@@ -190,17 +200,20 @@ void loop() {
     webServer.begin();
   }
 
-  static int lastMinute = -1;
+  static time_t lastMinute = -1;
   struct tm now;
-  if (getLocalTime(&now, 100) && now.tm_min != lastMinute) {
-    lastMinute = now.tm_min;
-    if (due(settings.timeHours, now.tm_hour) &&
-        due(settings.timeMinutes, now.tm_min))
-      transmit(FRAME_TIME, false);
-    if (due(settings.forecastHours, now.tm_hour) &&
-        due(settings.forecastMinutes, now.tm_min)) {
-      delay(PAUSE_BETWEEN_FRAMES_MS);
-      transmit(FRAME_FORECAST, false);
+  if (radioReady && getLocalTime(&now, 100)) {
+    const time_t minute = time(nullptr) / 60;
+    if (minute != lastMinute) {
+      lastMinute = minute;
+      if (due(settings.timeHours, now.tm_hour) &&
+          due(settings.timeMinutes, now.tm_min))
+        transmit(FRAME_TIME, false);
+      if (due(settings.forecastHours, now.tm_hour) &&
+          due(settings.forecastMinutes, now.tm_min)) {
+        delay(PAUSE_BETWEEN_FRAMES_MS);
+        transmit(FRAME_FORECAST, false);
+      }
     }
   }
 

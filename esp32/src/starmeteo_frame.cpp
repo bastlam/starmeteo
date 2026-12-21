@@ -64,7 +64,9 @@ uint8_t tempToBcd(int t) {
 
 size_t buildTimeFrame(const struct tm &tm, const uint8_t *areas,
                       size_t areaCount, char *out, size_t outSize) {
-  if (!areaCount || areaCount > 31) return 0;
+  if (!areas || !out || !areaCount || areaCount > 31) return 0;
+  for (size_t i = 0; i < areaCount; ++i)
+    if (areas[i] == 0 || areas[i] > 127) return 0;
   Quartets f;
   memset(&f, 0, sizeof(f));
 
@@ -109,6 +111,7 @@ size_t buildTimeFrame(const struct tm &tm, const uint8_t *areas,
 size_t buildForecastFrame(uint8_t areaId, uint8_t alert,
                           const DayForecast days[FORECAST_DAYS], char *out,
                           size_t outSize) {
+  if (!days || !out || areaId == 0 || areaId > 127) return 0;
   Quartets f;
   memset(&f, 0, sizeof(f));
 

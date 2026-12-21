@@ -25,15 +25,11 @@
 #define WEATHER_MODEL "best_match"
 
 // --- Station / radio -----------------------------------------------------------
-// Module radio : RADIO_SX1278 (recommandé, spécifié jusqu'à 525 MHz) ou
-// RADIO_CC1101 (version 433 MHz ; 466 MHz est hors de sa plage 387-464 MHz).
-#define RADIO_SX1278 1
-#define RADIO_CC1101 2
-#define RADIO_CHIP RADIO_SX1278
+// Module radio SX1278.
 #define AREA_ID 75
 #define FREQUENCY_MHZ 466.20625f
 #define BAUD_RATE 1200
-#define TX_POWER_DBM 2  // SX1278 : -3 à +20 dBm ; CC1101 : -30 à +10 dBm. Rester bas.
+#define TX_POWER_DBM 2  // SX1278 PA_BOOST : 2..17 ou 20.
 #define TIME_REPEATS 1
 #define FORECAST_REPEATS 4
 #define PAUSE_BETWEEN_FRAMES_MS 3000
@@ -52,8 +48,8 @@ static const uint64_t FORECAST_HOURS = ALL_HOURS;
 #define PIN_LORA_MISO 19
 #define PIN_LORA_MOSI 23
 #define PIN_LORA_NSS 5
-#define PIN_LORA_RST 14   // SX1278 uniquement (le CC1101 n'a pas de RESET câblé)
-#define PIN_LORA_DIO0 26  // SX1278 : DIO0 ; CC1101 : GDO0
-#define PIN_LORA_DIO1 33  // SX1278 : DIO1 ; CC1101 : GDO2
+#define PIN_LORA_RST 14
+#define PIN_LORA_DIO0 26
+#define PIN_LORA_DIO1 33
 #define PIN_LED_TX 2
 #define PIN_BUTTON 4  // appui = émission immédiate heure + prévisions (actif bas)

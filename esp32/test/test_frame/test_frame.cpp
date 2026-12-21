@@ -37,11 +37,22 @@ void test_forecast() {
   TEST_ASSERT_EQUAL_STRING("!+!*-Tps P,s l4&(:&AH:&K0( ! 0$! 8148C(R,C(S4E,2$A(2$E", out);
 }
 
+void test_invalid_areas() {
+  char out[MAX_FRAME_CHARS];
+  const uint8_t invalid[] = {128};
+  const DayForecast days[5] = {};
+  TEST_ASSERT_EQUAL_INT(0, buildTimeFrame(at(3, 5, 7), invalid, 1, out, sizeof(out)));
+  TEST_ASSERT_EQUAL_INT(0, buildTimeFrame(at(3, 5, 7), nullptr, 1, out, sizeof(out)));
+  TEST_ASSERT_EQUAL_INT(0, buildForecastFrame(0, 0, days, out, sizeof(out)));
+  TEST_ASSERT_EQUAL_INT(0, buildForecastFrame(128, 0, days, out, sizeof(out)));
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_time_single_area);
   RUN_TEST(test_time_five_areas);
   RUN_TEST(test_time_morning);
   RUN_TEST(test_forecast);
+  RUN_TEST(test_invalid_areas);
   return UNITY_END();
 }
