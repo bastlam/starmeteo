@@ -1,0 +1,16 @@
+Reference,Value,Footprint,Quantity
+J1,DevKitC_LEFT_19P,StarMeteo:PinSocket_1x19_P2.54mm_Vertical,1
+J2,DevKitC_RIGHT_19P,StarMeteo:PinSocket_1x19_P2.54mm_Vertical,1
+U1,Ai-Thinker_Ra-02,StarMeteo:Ai-Thinker-Ra-02,1
+U2,MCP1700-3302E_TO,StarMeteo:TO-92_Inline,1
+C1,1u_X7R_10V,StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm,1
+C2,1u_X7R_10V,StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm,1
+C3,100n_X7R_10V,StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm,1
+C4,47u_10V,StarMeteo:CP_Radial_D5.0mm_P2.00mm,1
+R1,1k,StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1
+R2,10k,StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1
+R3,10k,StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1
+R4,10k,StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1
+D1,LED_3mm,StarMeteo:LED_D3.0mm,1
+SW1,TX_NOW,StarMeteo:SW_PUSH_6mm,1
+U0,ESP32-DevKitC-32E V4 (25.40 mm rows),Plug into J1/J2,1

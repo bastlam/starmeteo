@@ -1,0 +1,27 @@
+{
+  "board": "StarMeteo carrier Rev A - UNTESTED PROTOTYPE",
+  "width_mm": 88,
+  "height_mm": 67,
+  "layers": 2,
+  "thickness_mm": 1.6,
+  "copper_oz": 1,
+  "drc_violations": 0,
+  "erc_violations": 0,
+  "unconnected_items": 0,
+  "schematic_parity_issues": 0,
+  "sha256": {
+    "starmeteo-carrier.kicad_pcb": "9fc069851ae1124d4820e51952b0efa37513133fbffc94f130c5663e8e533afa",
+    "starmeteo-carrier.kicad_sch": "20d926b04d495262d612e495562ab63798b026c33b85d38905336b7cb6baf3ce",
+    "starmeteo-carrier-rev-a-gerber.zip": "a04fd0124270fbd4ee1e58000e45dd8554a906c39db53edba3610176d1e10ce1",
+    "gerber/starmeteo-carrier-B_Cu.gbl": "a3a944edf39066a2a9a24a8c10392b2244eed174007a0675e392366e64b1ab91",
+    "gerber/starmeteo-carrier-B_Mask.gbs": "461f33dcbb88ac4dbae722992963dcc88bd812aa91353fb154ea4d11f9c2727a",
+    "gerber/starmeteo-carrier-B_Silkscreen.gbo": "dd067a0fdb4ee3fdfaeb10deb8d6b5056d76517737a5913e7b6405c8fe29f8f9",
+    "gerber/starmeteo-carrier-Edge_Cuts.gm1": "1c9b278e91e683767f013d532ef9334f84acae7027f67b76a550b8556b6cda9f",
+    "gerber/starmeteo-carrier-F_Cu.gtl": "dadedfc6fbd461b94527d52707121d4d6e9fd6a0cd2247ad4923caa4996e6244",
+    "gerber/starmeteo-carrier-F_Mask.gts": "ac48ab4cb0c3b3abf15e04f69febfd97e6d8c8fd9310a88c5b2339201fd2589b",
+    "gerber/starmeteo-carrier-F_Silkscreen.gto": "a7167fbb5a60af90f05caf66ec86c86a3a7e3e0b942742f7f5954f1c8656661b",
+    "gerber/starmeteo-carrier-NPTH.drl": "6b171654ac636ad6fb99bb63c44f05aac1d1af699d960afeefe98b4e0e579a2b",
+    "gerber/starmeteo-carrier-PTH.drl": "25a6dfd3cd7d4b89a6517cdda03ec0af58e25509348c89720f15c5220c6ab14c",
+    "gerber/starmeteo-carrier-job.gbrjob": "cd7024c8d4e37ae1ab35aa116f32997696027e951d8eb1d670a570c6c91dc873"
+  }
+}

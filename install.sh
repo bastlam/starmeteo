@@ -40,17 +40,18 @@ rm -f "${SOURCE_DIR}/pocsag"
 if [[ "$(readlink -f "${SOURCE_DIR}")" != "$(readlink -f "${INSTALL_DIR}")" ]]; then
   install -m 0755 "${SOURCE_DIR}/starmeteo_v2.py" "${INSTALL_DIR}/starmeteo_v2.py"
   install -m 0755 "${SOURCE_DIR}/tui.py" "${INSTALL_DIR}/tui.py"
+  install -m 0644 "${SOURCE_DIR}/webui.py" "${INSTALL_DIR}/webui.py"
   install -m 0644 "${SOURCE_DIR}/config.default.json" "${INSTALL_DIR}/config.default.json"
 else
   chmod 0755 "${INSTALL_DIR}/starmeteo_v2.py" "${INSTALL_DIR}/tui.py"
-  chmod 0644 "${INSTALL_DIR}/config.default.json"
+  chmod 0644 "${INSTALL_DIR}/config.default.json" "${INSTALL_DIR}/webui.py"
 fi
 if [[ ! -e "${INSTALL_DIR}/config.json" ]]; then
   install -m 0640 -o "${OWNER%%:*}" -g "${OWNER#*:}" \
     "${SOURCE_DIR}/config.default.json" "${INSTALL_DIR}/config.json"
 fi
 chown -R "${OWNER}" "${INSTALL_DIR}/config.json" "${INSTALL_DIR}/config.default.json" \
-  "${INSTALL_DIR}/starmeteo_v2.py" "${INSTALL_DIR}/tui.py"
+  "${INSTALL_DIR}/starmeteo_v2.py" "${INSTALL_DIR}/tui.py" "${INSTALL_DIR}/webui.py"
 LOG_DIR="${INSTALL_DIR}/logs"
 install -d -m 0755 -o "${OWNER%%:*}" -g "${OWNER#*:}" "${LOG_DIR}"
 

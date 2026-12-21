@@ -38,6 +38,22 @@ def prompt_value(screen, label, current):
     return str(current) if value == "" else value
 
 
+def prompt_password(screen, current):
+    height, width = screen.getmaxyx()
+    line = max(1, height - 2)
+    screen.move(line, 0)
+    screen.clrtoeol()
+    label = "Mot de passe HTTP (vide = conserver)"
+    screen.addnstr(line, 0, "{}: ".format(label), width - 1)
+    curses.curs_set(1)
+    try:
+        raw = screen.getstr(line, min(len(label) + 2, width - 2))
+    finally:
+        curses.curs_set(0)
+    value = raw.decode("utf-8")
+    return current if value == "" else value
+
+
 def pause(screen, lines):
     screen.clear()
     screen.addstr(0, 0, "StarMeteo V2 - résultat")
@@ -181,6 +197,23 @@ def update_station(screen, config):
     ))
 
 
+def update_http(screen, config):
+    http = config["http"]
+    enabled = prompt_value(
+        screen,
+        "Activer le serveur HTTP (oui/non)",
+        "oui" if http["enabled"] else "non",
+    ).lower()
+    if enabled not in ("oui", "non", "o", "n", "yes", "no", "y"):
+        raise ValueError("répondre par oui ou non")
+    http["enabled"] = enabled in ("oui", "o", "yes", "y")
+    http["port"] = int(prompt_value(screen, "Port HTTP", http["port"]))
+    http["username"] = prompt_value(
+        screen, "Nom d'utilisateur HTTP", http["username"]
+    )
+    http["password"] = prompt_password(screen, http["password"])
+
+
 def save_and_message(screen, config, changed):
     try:
         save_config(config)
@@ -240,6 +273,7 @@ def draw_menu(screen, config):
     location = config["location"]
     schedule = config["schedule"]
     station = config["station"]
+    http = config["http"]
     lines = [
         "StarMeteo V2",
         "",
@@ -252,14 +286,19 @@ def draw_menu(screen, config):
         "3  Station : zone {}, {} Hz, {} bauds".format(
             station["area_id"], station["frequency_hz"], station["baud_rate"]
         ),
-        "4  Service automatique : {}".format(
+        "4  Serveur HTTP : {} sur le port {} ({})".format(
+            "activé" if http["enabled"] else "désactivé",
+            http["port"],
+            http["username"],
+        ),
+        "5  Service automatique : {}".format(
             "activé" if config["enabled"] else "désactivé"
         ),
-        "5  Prévisualiser l'heure (sans RF)",
-        "6  Prévisualiser les prévisions (sans RF)",
-        "7  Émettre maintenant",
-        "8  État du service et journal",
-        "9  Détails de la dernière transmission",
+        "6  Prévisualiser l'heure (sans RF)",
+        "7  Prévisualiser les prévisions (sans RF)",
+        "8  Émettre maintenant",
+        "9  État du service et journal",
+        "0  Détails de la dernière transmission",
         "q  Quitter",
     ]
     height, width = screen.getmaxyx()
@@ -287,21 +326,24 @@ def main_loop(screen):
                 update_station(screen, config)
                 save_and_message(screen, config, config)
             elif key == "4":
-                config["enabled"] = not config["enabled"]
+                update_http(screen, config)
                 save_and_message(screen, config, config)
             elif key == "5":
-                preview(screen, "time")
+                config["enabled"] = not config["enabled"]
+                save_and_message(screen, config, config)
             elif key == "6":
-                preview(screen, "forecast")
+                preview(screen, "time")
             elif key == "7":
+                preview(screen, "forecast")
+            elif key == "8":
                 choice = prompt_value(screen, "Trame à émettre (time/forecast/both)", "both")
                 if choice not in ("time", "forecast", "both"):
                     pause(screen, ["Choix invalide."])
                 else:
                     transmit_now(screen, choice)
-            elif key == "8":
-                show_status(screen, config)
             elif key == "9":
+                show_status(screen, config)
+            elif key == "0":
                 show_last_transmission(screen, config)
             elif key.lower() == "q":
                 return

@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/mnt/d/wks/Labo/starmeteo/esp32/hardware/carrier/starmeteo-carrier.kicad_sch</source>
+    <date>2026-12-21T11:17:53+0100</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>starmeteo-carrier.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>1u_X7R_10V</value>
+      <footprint>StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="C1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43110d5d-2b2c-5eaf-a2e8-a35fd2aceb19</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>1u_X7R_10V</value>
+      <footprint>StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="C2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e5ff329-af3a-52ee-8d35-b25e8afc9422</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100n_X7R_10V</value>
+      <footprint>StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:C_Disc_D5.0mm_W2.5mm_P2.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="C3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bea390d3-b166-56ff-92af-d0030bca0a58</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>47u_10V</value>
+      <footprint>StarMeteo:CP_Radial_D5.0mm_P2.00mm</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:CP_Radial_D5.0mm_P2.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="C4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6dbe773c-90d4-5196-88d1-1ec3a073e7f4</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>LED_3mm</value>
+      <footprint>StarMeteo:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="D1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c0b0f191-327e-5d4c-9961-04c0c9173ae0</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M3_NPTH</value>
+      <footprint>StarMeteo:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="H1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>af54c39d-b2b2-509b-9f10-9767997c2c59</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M3_NPTH</value>
+      <footprint>StarMeteo:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="H2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5b0a79ea-40ef-5db6-8d4d-d9ff6ec7b1cc</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M3_NPTH</value>
+      <footprint>StarMeteo:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="H3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8bfadcc5-029c-528e-80ad-4a1763d8124a</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M3_NPTH</value>
+      <footprint>StarMeteo:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="H4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9b570a70-c662-52a2-b3c6-6e5af3148556</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>DevKitC_LEFT_19P</value>
+      <footprint>StarMeteo:PinSocket_1x19_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:PinSocket_1x19_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="J1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d5244a8-5e77-5f40-b91b-e6e4d9473e03</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>DevKitC_RIGHT_19P</value>
+      <footprint>StarMeteo:PinSocket_1x19_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:PinSocket_1x19_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="J2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>561804e6-bba0-5a5d-821c-13312b831084</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>1k</value>
+      <footprint>StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="R1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2096abf8-5d19-59e7-be90-8d6dd535c217</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <footprint>StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="R2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ecaa37bd-63b1-5cda-8744-e30d6fdbfbe5</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>10k</value>
+      <footprint>StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="R3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd0d101f-0bf6-5a4f-b5db-319c617fcb66</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="R4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6b9c2937-827c-5430-888e-b89943d64fd8</tstamps>
+    </comp>
+    <comp ref="SW1">
+      <value>TX_NOW</value>
+      <footprint>StarMeteo:SW_PUSH_6mm</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:SW_PUSH_6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="SW1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18c32220-52ac-5d34-9942-6bef896c6611</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>Ai-Thinker_Ra-02</value>
+      <footprint>StarMeteo:Ai-Thinker-Ra-02</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:Ai-Thinker-Ra-02</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="U1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fd68af60-454f-5246-9f04-1f0788215306</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>MCP1700-3302E_TO</value>
+      <footprint>StarMeteo:TO-92_Inline</footprint>
+      <fields>
+        <field name="Footprint">StarMeteo:TO-92_Inline</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StarMeteo" part="U2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="starmeteo-carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>00df689b-5bf1-5be7-8b50-335ae493a5a8</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="StarMeteo" part="C1">
+      <fields>
+        <field name="Reference">C1</field>
+        <field name="Value">1u_X7R_10V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="C2">
+      <fields>
+        <field name="Reference">C2</field>
+        <field name="Value">1u_X7R_10V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="C3">
+      <fields>
+        <field name="Reference">C3</field>
+        <field name="Value">100n_X7R_10V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="C4">
+      <fields>
+        <field name="Reference">C4</field>
+        <field name="Value">47u_10V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="D1">
+      <fields>
+        <field name="Reference">D1</field>
+        <field name="Value">LED_3mm</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="H1">
+      <fields>
+        <field name="Reference">H1</field>
+        <field name="Value">M3_NPTH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="StarMeteo" part="H2">
+      <fields>
+        <field name="Reference">H2</field>
+        <field name="Value">M3_NPTH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="StarMeteo" part="H3">
+      <fields>
+        <field name="Reference">H3</field>
+        <field name="Value">M3_NPTH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="StarMeteo" part="H4">
+      <fields>
+        <field name="Reference">H4</field>
+        <field name="Value">M3_NPTH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="StarMeteo" part="J1">
+      <fields>
+        <field name="Reference">J1</field>
+        <field name="Value">DevKitC_LEFT_19P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="3V3" type="power_out"/>
+        <pin num="2" name="EN" type="passive"/>
+        <pin num="3" name="VP" type="passive"/>
+        <pin num="4" name="VN" type="passive"/>
+        <pin num="5" name="IO34" type="passive"/>
+        <pin num="6" name="IO35" type="passive"/>
+        <pin num="7" name="IO32" type="passive"/>
+        <pin num="8" name="IO33" type="passive"/>
+        <pin num="9" name="IO25" type="passive"/>
+        <pin num="10" name="IO26" type="passive"/>
+        <pin num="11" name="IO27" type="passive"/>
+        <pin num="12" name="IO14" type="passive"/>
+        <pin num="13" name="IO12" type="passive"/>
+        <pin num="14" name="GND" type="power_out"/>
+        <pin num="15" name="IO13" type="passive"/>
+        <pin num="16" name="D2" type="passive"/>
+        <pin num="17" name="D3" type="passive"/>
+        <pin num="18" name="CMD" type="passive"/>
+        <pin num="19" name="5V" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="J2">
+      <fields>
+        <field name="Reference">J2</field>
+        <field name="Value">DevKitC_RIGHT_19P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="IO23" type="passive"/>
+        <pin num="3" name="IO22" type="passive"/>
+        <pin num="4" name="TX" type="passive"/>
+        <pin num="5" name="RX" type="passive"/>
+        <pin num="6" name="IO21" type="passive"/>
+        <pin num="7" name="GND" type="passive"/>
+        <pin num="8" name="IO19" type="passive"/>
+        <pin num="9" name="IO18" type="passive"/>
+        <pin num="10" name="IO5" type="passive"/>
+        <pin num="11" name="IO17" type="passive"/>
+        <pin num="12" name="IO16" type="passive"/>
+        <pin num="13" name="IO4" type="passive"/>
+        <pin num="14" name="IO0" type="passive"/>
+        <pin num="15" name="IO2" type="passive"/>
+        <pin num="16" name="IO15" type="passive"/>
+        <pin num="17" name="D1" type="passive"/>
+        <pin num="18" name="D0" type="passive"/>
+        <pin num="19" name="CLK" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="R1">
+      <fields>
+        <field name="Reference">R1</field>
+        <field name="Value">1k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="R2">
+      <fields>
+        <field name="Reference">R2</field>
+        <field name="Value">10k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="R3">
+      <fields>
+        <field name="Reference">R3</field>
+        <field name="Value">10k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="R4">
+      <fields>
+        <field name="Reference">R4</field>
+        <field name="Value">10k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="SW1">
+      <fields>
+        <field name="Reference">SW1</field>
+        <field name="Value">TX_NOW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="U1">
+      <fields>
+        <field name="Reference">U1</field>
+        <field name="Value">Ai-Thinker_Ra-02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="3V3" type="power_in"/>
+        <pin num="4" name="RESET" type="passive"/>
+        <pin num="5" name="DIO0" type="passive"/>
+        <pin num="6" name="DIO1" type="passive"/>
+        <pin num="7" name="DIO2" type="passive"/>
+        <pin num="8" name="DIO3" type="passive"/>
+        <pin num="9" name="GND" type="power_in"/>
+        <pin num="10" name="DIO4" type="passive"/>
+        <pin num="11" name="DIO5" type="passive"/>
+        <pin num="12" name="SCK" type="passive"/>
+        <pin num="13" name="MISO" type="passive"/>
+        <pin num="14" name="MOSI" type="passive"/>
+        <pin num="15" name="NSS" type="passive"/>
+        <pin num="16" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="StarMeteo" part="U2">
+      <fields>
+        <field name="Reference">U2</field>
+        <field name="Value">MCP1700-3302E_TO</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="VIN" type="power_in"/>
+        <pin num="3" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="StarMeteo">
+      <uri>/mnt/d/wks/Labo/starmeteo/esp32/hardware/carrier/StarMeteo.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+3V3_ESP" class="Default">
+      <node ref="J1" pin="1" pinfunction="3V3" pintype="power_out"/>
+      <node ref="R4" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/+3V3_RF" class="Default">
+      <node ref="C2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="3V3" pintype="power_in"/>
+      <node ref="U2" pin="3" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="3" name="/+5V_USB" class="Default">
+      <node ref="C1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J1" pin="19" pinfunction="5V" pintype="power_out"/>
+      <node ref="U2" pin="2" pinfunction="VIN" pintype="power_in"/>
+    </net>
+    <net code="4" name="/BUTTON" class="Default">
+      <node ref="J2" pin="13" pinfunction="IO4" pintype="passive"/>
+      <node ref="R4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/DIO0" class="Default">
+      <node ref="J1" pin="10" pinfunction="IO26" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="DIO0" pintype="passive"/>
+    </net>
+    <net code="6" name="/DIO1" class="Default">
+      <node ref="J1" pin="8" pinfunction="IO33" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="DIO1" pintype="passive"/>
+    </net>
+    <net code="7" name="/GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J1" pin="14" pinfunction="GND" pintype="power_out"/>
+      <node ref="J2" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J2" pin="7" pinfunction="GND" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="16" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="9" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="1" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="8" name="/LED_A" class="Default">
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="9" name="/LED_TX" class="Default">
+      <node ref="J2" pin="15" pinfunction="IO2" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="10" name="/MISO" class="Default">
+      <node ref="J2" pin="8" pinfunction="IO19" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="MISO" pintype="passive"/>
+    </net>
+    <net code="11" name="/MOSI" class="Default">
+      <node ref="J2" pin="2" pinfunction="IO23" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="MOSI" pintype="passive"/>
+    </net>
+    <net code="12" name="/NSS" class="Default">
+      <node ref="J2" pin="10" pinfunction="IO5" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="NSS" pintype="passive"/>
+    </net>
+    <net code="13" name="/RESET" class="Default">
+      <node ref="J1" pin="12" pinfunction="IO14" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="RESET" pintype="passive"/>
+    </net>
+    <net code="14" name="/SCK" class="Default">
+      <node ref="J2" pin="9" pinfunction="IO18" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="SCK" pintype="passive"/>
+    </net>
+    <net code="15" name="unconnected-(J1-CMD-Pad18)" class="Default">
+      <node ref="J1" pin="18" pinfunction="CMD" pintype="passive+no_connect"/>
+    </net>
+    <net code="16" name="unconnected-(J1-D2-Pad16)" class="Default">
+      <node ref="J1" pin="16" pinfunction="D2" pintype="passive+no_connect"/>
+    </net>
+    <net code="17" name="unconnected-(J1-D3-Pad17)" class="Default">
+      <node ref="J1" pin="17" pinfunction="D3" pintype="passive+no_connect"/>
+    </net>
+    <net code="18" name="unconnected-(J1-EN-Pad2)" class="Default">
+      <node ref="J1" pin="2" pinfunction="EN" pintype="passive+no_connect"/>
+    </net>
+    <net code="19" name="unconnected-(J1-IO12-Pad13)" class="Default">
+      <node ref="J1" pin="13" pinfunction="IO12" pintype="passive+no_connect"/>
+    </net>
+    <net code="20" name="unconnected-(J1-IO13-Pad15)" class="Default">
+      <node ref="J1" pin="15" pinfunction="IO13" pintype="passive+no_connect"/>
+    </net>
+    <net code="21" name="unconnected-(J1-IO25-Pad9)" class="Default">
+      <node ref="J1" pin="9" pinfunction="IO25" pintype="passive+no_connect"/>
+    </net>
+    <net code="22" name="unconnected-(J1-IO27-Pad11)" class="Default">
+      <node ref="J1" pin="11" pinfunction="IO27" pintype="passive+no_connect"/>
+    </net>
+    <net code="23" name="unconnected-(J1-IO32-Pad7)" class="Default">
+      <node ref="J1" pin="7" pinfunction="IO32" pintype="passive+no_connect"/>
+    </net>
+    <net code="24" name="unconnected-(J1-IO34-Pad5)" class="Default">
+      <node ref="J1" pin="5" pinfunction="IO34" pintype="passive+no_connect"/>
+    </net>
+    <net code="25" name="unconnected-(J1-IO35-Pad6)" class="Default">
+      <node ref="J1" pin="6" pinfunction="IO35" pintype="passive+no_connect"/>
+    </net>
+    <net code="26" name="unconnected-(J1-VN-Pad4)" class="Default">
+      <node ref="J1" pin="4" pinfunction="VN" pintype="passive+no_connect"/>
+    </net>
+    <net code="27" name="unconnected-(J1-VP-Pad3)" class="Default">
+      <node ref="J1" pin="3" pinfunction="VP" pintype="passive+no_connect"/>
+    </net>
+    <net code="28" name="unconnected-(J2-CLK-Pad19)" class="Default">
+      <node ref="J2" pin="19" pinfunction="CLK" pintype="passive+no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(J2-D0-Pad18)" class="Default">
+      <node ref="J2" pin="18" pinfunction="D0" pintype="passive+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(J2-D1-Pad17)" class="Default">
+      <node ref="J2" pin="17" pinfunction="D1" pintype="passive+no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(J2-IO0-Pad14)" class="Default">
+      <node ref="J2" pin="14" pinfunction="IO0" pintype="passive+no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(J2-IO15-Pad16)" class="Default">
+      <node ref="J2" pin="16" pinfunction="IO15" pintype="passive+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(J2-IO16-Pad12)" class="Default">
+      <node ref="J2" pin="12" pinfunction="IO16" pintype="passive+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(J2-IO17-Pad11)" class="Default">
+      <node ref="J2" pin="11" pinfunction="IO17" pintype="passive+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(J2-IO21-Pad6)" class="Default">
+      <node ref="J2" pin="6" pinfunction="IO21" pintype="passive+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(J2-IO22-Pad3)" class="Default">
+      <node ref="J2" pin="3" pinfunction="IO22" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(J2-RX-Pad5)" class="Default">
+      <node ref="J2" pin="5" pinfunction="RX" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(J2-TX-Pad4)" class="Default">
+      <node ref="J2" pin="4" pinfunction="TX" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U1-DIO2-Pad7)" class="Default">
+      <node ref="U1" pin="7" pinfunction="DIO2" pintype="passive+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U1-DIO3-Pad8)" class="Default">
+      <node ref="U1" pin="8" pinfunction="DIO3" pintype="passive+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U1-DIO4-Pad10)" class="Default">
+      <node ref="U1" pin="10" pinfunction="DIO4" pintype="passive+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U1-DIO5-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="DIO5" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

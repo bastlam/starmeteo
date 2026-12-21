@@ -1,5 +1,11 @@
 {
   "enabled": true,
+  "http": {
+    "enabled": false,
+    "port": 8080,
+    "username": "admin",
+    "password": ""
+  },
   "location": {
     "latitude": 45.7567,
     "longitude": 4.774,

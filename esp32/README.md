@@ -9,8 +9,10 @@ Le firmware vise à récupérer les prévisions Open-Meteo, encoder les trames S
 ## Pourquoi un module radio externe
 
 `rpitx` génère la RF directement sur le GPIO 4 du Raspberry Pi. L'ESP32 n'a
-aucun synthétiseur VHF/UHF : il faut un émetteur FSK. Le SX1278 (modules Ra-02 ou
-RFM98W, 137–525 MHz) couvre 466 MHz. RadioLib (`PagerClient`) module le POCSAG en
+aucun synthétiseur VHF/UHF : il faut un émetteur FSK. La puce SX1278 couvre
+137–525 MHz, mais la plage du module assemblé doit être vérifiée séparément.
+La carte support ci-dessous vise précisément l'**Ai-Thinker Ra-02**, dont la
+fiche annonce 410–525 MHz. RadioLib (`PagerClient`) module le POCSAG en
 déplaçant la fréquence porteuse par SPI : aucun signal DATA n'est nécessaire.
 
 ## Correspondance avec la version Raspberry Pi
@@ -43,9 +45,11 @@ Si le Wi-Fi est injoignable, la carte crée le réseau `StarMeteo-Setup` (mot de
    de référence) ; commande série `p` pour afficher les trames sans émettre.
 4. **Validation radio** : vérifier fréquence et excursion avec un récepteur SDR et un
    décodeur POCSAG (multimon-ng), puis avec un récepteur StarMeteo.
-5. **Carte dédiée** : les documents de `hardware/` sont des esquisses, pas un
-   dossier de fabrication validé ; contrôler le schéma électrique, les
-   empreintes, le brochage de chaque module et le filtre avant tout PCB.
+5. **Carte support** : voir [`hardware/carrier/`](hardware/carrier/README.md)
+   pour le projet KiCad et les Gerber ESP32-DevKitC V4 + Ra-02. Le prototype
+   reste à valider sur matériel et les clones ESP32 doivent être comparés au
+   gabarit avant commande. Les SVG/CSV du dossier `hardware/` parent restent
+   une autre esquisse, à ESP32 nu, non prête à fabriquer.
 6. **Mise en service** : alimentation USB 5 V permanente, surveillance série.
 
 ## Câblage (module Ra-02 ↔ ESP32)
@@ -56,14 +60,24 @@ Si le Wi-Fi est injoignable, la carte crée le réseau `StarMeteo-Setup` (mot de
 | GND | GND | | RESET | GPIO14 |
 | SCK | GPIO18 | | DIO0 | GPIO26 |
 | MISO | GPIO19 | | DIO1 | GPIO33 |
-| MOSI | GPIO23 | | ANT | SMA via filtre |
+| MOSI | GPIO23 | | Antenne | connecteur IPEX du Ra-02 |
 
 LED d'émission : GPIO2 → 1 kΩ → LED → GND. Bouton d'émission manuelle : GPIO4 → GND.
 Schéma : [`hardware/schematic.svg`](hardware/schematic.svg) (SX1278), prix estimés
 [`hardware/composants_prix.md`](hardware/composants_prix.md), nomenclature
 [`hardware/bom.csv`](hardware/bom.csv), connexions [`hardware/netlist.csv`](hardware/netlist.csv).
 
-### Pistes PCB à vérifier
+### Carte support à fabriquer
+
+Le [dossier `hardware/carrier/`](hardware/carrier/README.md) fournit le
+ZIP Gerber/Excellon, le schéma, le PCB routé, la nomenclature et un gabarit à
+l'échelle 1. Carte deux couches de 88 × 67 mm, radio alimentée par un régulateur
+3,3 V dédié, composants traversants hors module radio.
+**Elle n'accepte pas le NiceRF LoRa1278-C1-470** et ne garantit pas la
+compatibilité mécanique de tout ESP32 « 38 broches ». Aucun panier ni commande
+n'est modifié par la création de ces fichiers.
+
+### Étude RF intégrée du dossier parent : pistes à vérifier
 
 - 2 couches, plan de masse continu côté bas, vias de masse autour du module RF.
 - Piste RF courte (< 15 mm) en 50 Ω, filtre C‑L‑C (5,6 pF / 27 nH / 5,6 pF, fc ≈ 550 MHz)
@@ -95,8 +109,10 @@ Schéma : [`hardware/schematic.svg`](hardware/schematic.svg) (SX1278), prix esti
 - La requête HTTPS utilise `setInsecure()` (pas de validation du certificat). Pour la
   durcir, fournir le certificat racine avec `setCACert()`.
 - Alertes météo et probabilités de pluie ne sont pas émises (comme la version RPi).
-- Un module Ra-02 est adapté à 433 MHz ; son adaptation et ses performances à
-  466 MHz restent à mesurer, sans présumer de leur adéquation.
+- La fiche Ai-Thinker du Ra-02 annonce 410–525 MHz et documente des mesures à
+  433/470 MHz ; les performances exactes à 466,20625 MHz et le spectre en FSK
+  restent à mesurer. La plage de la puce ne suffit pas pour qualifier un
+  autre module SX1278, notamment les variantes commerciales 433 ou 470 MHz.
 
 ## Cirkit Designer : essai logiciel partiel
 

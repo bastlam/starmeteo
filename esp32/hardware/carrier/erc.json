@@ -1,0 +1,14 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T11:22:58+0100",
+    "kicad_version": "9.0.2",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/611747dc-c717-5c4f-b212-e56f5e7c9545",
+            "violations": []
+        }
+    ],
+    "source": "starmeteo-carrier.kicad_sch"
+}

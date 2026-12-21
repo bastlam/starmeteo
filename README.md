@@ -20,7 +20,7 @@ Le détail technique complet de la dernière transmission est conservé dans
 `logs/last-transmission.log`. Ce fichier est remplacé à chaque envoi et contient
 les commandes, la trame encodée, les prévisions et la sortie de `pocsag`.
 
-Dans `starmeteo-config`, utilisez la touche `9` pour le consulter.
+Dans `starmeteo-config`, utilisez la touche `0` pour le consulter.
 
 ## Câblage de l'antenne
 
@@ -75,6 +75,20 @@ deux planifications cron, la zone, la fréquence et le nombre de répétitions.
 La configuration est enregistrée atomiquement dans `config.json` et le service
 la relit automatiquement. La TUI permet aussi de suspendre ou de réactiver les
 émissions automatiques.
+
+Le menu `4` configure séparément le serveur HTTP : activation, port, nom
+d'utilisateur et mot de passe. Lorsque le serveur est activé, ouvrez
+`http://ADRESSE_DU_RASPBERRY_PI:PORT/` et authentifiez-vous avec ces
+identifiants. Le serveur est intégré au démon systemd et ne nécessite aucun
+service ni paquet supplémentaire.
+
+L'interface web permet de modifier toutes les options de la TUI, à l'exception
+des paramètres HTTP eux-mêmes. Elle donne également accès aux
+prévisualisations, aux émissions manuelles et au détail de la dernière
+transmission. Les identifiants sont stockés dans `config.json`, dont les droits
+doivent rester limités à l'utilisateur d'installation (le fichier est créé en
+mode `0640`). HTTP Basic n'est pas chiffré : limitez donc l'accès au réseau local
+de confiance ou placez le service derrière un proxy HTTPS.
 
 Les commandes de prévisualisation ne déclenchent aucune émission RF. Elles
 permettent de vérifier les prévisions récupérées et les arguments générés avant

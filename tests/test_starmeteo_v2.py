@@ -1,9 +1,13 @@
+import base64
 import copy
 import datetime
+import http.client
 import os
 import sys
 import tempfile
+import threading
 import unittest
+import urllib.parse
 from unittest import mock
 
 
@@ -11,6 +15,7 @@ SOURCE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, SOURCE_DIR)
 
 import starmeteo_v2  # noqa: E402
+from webui import StarMeteoWebServer  # noqa: E402
 
 
 class CronScheduleTests(unittest.TestCase):
@@ -90,6 +95,18 @@ class ForecastTests(unittest.TestCase):
         with self.assertRaises(starmeteo_v2.ConfigError):
             starmeteo_v2.validate_config(config)
 
+    def test_http_config_requires_safe_values_and_password_when_enabled(self):
+        config = copy.deepcopy(self.config)
+        config["http"]["enabled"] = True
+        config["http"]["port"] = 70000
+        with self.assertRaises(starmeteo_v2.ConfigError):
+            starmeteo_v2.validate_config(config)
+        config["http"]["port"] = 8080
+        with self.assertRaises(starmeteo_v2.ConfigError):
+            starmeteo_v2.validate_config(config)
+        config["http"]["password"] = "secret"
+        starmeteo_v2.validate_config(config)
+
     def test_last_transmission_log_is_replaced_and_readable(self):
         config = copy.deepcopy(self.config)
         with tempfile.TemporaryDirectory() as directory:
@@ -157,6 +174,99 @@ class ForecastTests(unittest.TestCase):
                 "Journal pocsag détaillé",
                 starmeteo_v2.read_last_transmission_log(config),
             )
+
+
+class WebConfigurationTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.config_path = os.path.join(self.directory.name, "config.json")
+        self.config = starmeteo_v2.read_default_config()
+        self.config["http"].update({
+            "enabled": True,
+            "username": "weather",
+            "password": "secret",
+        })
+        starmeteo_v2.save_config(self.config, self.config_path)
+        callbacks = {
+            "load": starmeteo_v2.load_config,
+            "save": starmeteo_v2.save_config,
+            "transmit": mock.Mock(),
+            "preview": mock.Mock(return_value="aperçu"),
+            "last_log": mock.Mock(return_value="aucune transmission"),
+            "service_status": mock.Mock(return_value="service actif"),
+            "set_timezone": mock.Mock(),
+            "lock": mock.Mock(),
+            "log": mock.Mock(),
+        }
+        self.server = StarMeteoWebServer(
+            ("127.0.0.1", 0), self.config_path, callbacks
+        )
+        self.thread = threading.Thread(
+            target=self.server.serve_forever, daemon=True
+        )
+        self.thread.start()
+        self.port = self.server.server_address[1]
+        token = base64.b64encode(b"weather:secret").decode("ascii")
+        self.authorization = "Basic " + token
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=5)
+        self.directory.cleanup()
+
+    def request(self, method, path, body=None, authenticated=True):
+        connection = http.client.HTTPConnection("127.0.0.1", self.port)
+        headers = {}
+        if authenticated:
+            headers["Authorization"] = self.authorization
+        if body is not None:
+            encoded = urllib.parse.urlencode(body)
+            headers["Content-Type"] = "application/x-www-form-urlencoded"
+        else:
+            encoded = None
+        connection.request(method, path, body=encoded, headers=headers)
+        response = connection.getresponse()
+        result = response.status, response.read().decode("utf-8"), dict(response.getheaders())
+        connection.close()
+        return result
+
+    def test_page_requires_basic_authentication(self):
+        status, _body, headers = self.request("GET", "/", authenticated=False)
+        self.assertEqual(status, 401)
+        self.assertIn("Basic", headers["WWW-Authenticate"])
+
+        status, body, _headers = self.request("GET", "/")
+        self.assertEqual(status, 200)
+        self.assertIn("StarMeteo V2", body)
+        self.assertNotIn("secret", body)
+
+    def test_web_form_updates_tui_settings_without_exposing_http_config(self):
+        body = {
+            "enabled": "on",
+            "latitude": "48.1",
+            "longitude": "2.2",
+            "timezone": "Europe/Paris",
+            "model": "best_match",
+            "schedule_time": "5 * * * *",
+            "schedule_forecast": "10 * * * *",
+            "pause_seconds": "4",
+            "area_id": "76",
+            "frequency_hz": "466200000",
+            "baud_rate": "1200",
+            "time_repeats": "2",
+            "forecast_repeats": "5",
+            "http.port": "1234",
+            "http.password": "changed",
+        }
+        status, response, _headers = self.request("POST", "/config", body)
+        self.assertEqual(status, 200)
+        self.assertIn("Configuration enregistrée", response)
+        saved = starmeteo_v2.load_config(self.config_path)
+        self.assertEqual(saved["location"]["latitude"], 48.1)
+        self.assertEqual(saved["station"]["area_id"], 76)
+        self.assertEqual(saved["http"]["port"], 8080)
+        self.assertEqual(saved["http"]["password"], "secret")
 
 
 if __name__ == "__main__":

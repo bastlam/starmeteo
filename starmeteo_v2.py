@@ -19,6 +19,8 @@ import time
 import urllib.parse
 import urllib.request
 
+from webui import WebServerController
+
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CONFIG_PATH = os.environ.get(
@@ -217,6 +219,26 @@ def validate_config(config):
 
     if not isinstance(config.get("enabled"), bool):
         raise ConfigError("enabled doit être vrai ou faux")
+    http = config.get("http")
+    if not isinstance(http, dict):
+        raise ConfigError("Section de configuration manquante: http")
+    if not isinstance(http.get("enabled"), bool):
+        raise ConfigError("http.enabled doit être vrai ou faux")
+    port = http.get("port")
+    if not isinstance(port, int) or not 1 <= port <= 65535:
+        raise ConfigError("http.port doit être un entier entre 1 et 65535")
+    username = http.get("username")
+    if not isinstance(username, str) or not re.match(
+        r"^[A-Za-z0-9_.@-]{1,64}$", username
+    ):
+        raise ConfigError(
+            "http.username doit contenir 1 à 64 lettres, chiffres, '.', '_', '@' ou '-'"
+        )
+    password = http.get("password")
+    if not isinstance(password, str) or len(password) > 256:
+        raise ConfigError("http.password doit être un texte de 256 caractères maximum")
+    if http["enabled"] and not password:
+        raise ConfigError("http.password est requis lorsque le serveur HTTP est activé")
     return config
 
 
@@ -544,6 +566,56 @@ def transmit(config, frame_types, dry_run=False):
         )
 
 
+def preview_transmissions(config, frame_types):
+    lines = []
+    for frame_type in frame_types:
+        frame, encoder = generate_frame(
+            config, frame_type, details=lines if frame_type == "forecast" else None
+        )
+        lines.extend([
+            "Type de trame: {}".format(frame_type),
+            "Encodeur: {}".format(
+                " ".join(shlex.quote(argument) for argument in encoder)
+            ),
+            "Transmetteur: {}".format(
+                " ".join(
+                    shlex.quote(argument)
+                    for argument in pocsag_command(config, frame_type)
+                )
+            ),
+            "Trame: {!r}".format(frame),
+            "",
+        ])
+    return "\n".join(lines).rstrip()
+
+
+def read_service_status(config):
+    active = " ".join((
+        "Démon en cours d'exécution.",
+        "Émissions automatiques: {}.".format(
+            "activées" if config["enabled"] else "désactivées"
+        ),
+        "Serveur HTTP: {}.".format(
+            "activé" if config["http"]["enabled"] else "désactivé"
+        ),
+    ))
+    try:
+        result = subprocess.run(
+            [
+                "journalctl", "-u", "starmeteo-v2.service",
+                "-n", "12", "--no-pager",
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            timeout=15,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        return "{}\nJournal indisponible: {}".format(active, exc)
+    journal = result.stdout.decode("utf-8", "replace").strip()
+    return "{}\n\n{}".format(active, journal or "Aucun journal disponible.")
+
+
 def acquire_lock():
     lock_path = "/tmp/starmeteo-update.lock"
     lock_file = open(lock_path, "w")
@@ -562,6 +634,17 @@ def run_daemon(config_path):
     last_signature = {}
     last_mtime = None
     config = None
+    web_controller = WebServerController(config_path, {
+        "load": load_config,
+        "save": save_config,
+        "transmit": transmit,
+        "preview": preview_transmissions,
+        "last_log": read_last_transmission_log,
+        "service_status": read_service_status,
+        "set_timezone": set_process_timezone,
+        "lock": acquire_lock,
+        "log": logging.info,
+    })
 
     def stop(_signum, _frame):
         nonlocal running
@@ -581,6 +664,7 @@ def run_daemon(config_path):
                 config = load_config(config_path)
                 last_mtime = current_mtime
                 set_process_timezone(config["location"]["timezone"])
+                web_controller.update(config)
                 logging.info("Configuration chargée depuis %s", config_path)
 
             current_time = datetime.datetime.now()
@@ -609,6 +693,7 @@ def run_daemon(config_path):
             if not running:
                 break
             time.sleep(1)
+    web_controller.stop()
     logging.info("Démon starmeteoV2 arrêté")
 
 
