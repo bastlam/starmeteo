@@ -44,10 +44,10 @@
 
   <!-- SX1278 -->
   <rect x="780" y="140" width="290" height="200" fill="#efe" stroke="#000"/>
-  <text x="790" y="162" font-weight="bold">U4 SX1278 (Ra-02) ou CC1101, 3,3 V</text>
+  <text x="790" y="162" font-weight="bold">U4 SX1278 (Ra-02), 3,3 V</text>
   <text x="790" y="186">3.3V, GND (x3) ; C5 100nF + C6 10µF</text>
   <text x="790" y="204">SCK / MISO / MOSI / NSS / RESET</text>
-  <text x="790" y="222">DIO0, DIO1 (CC1101: GDO0, GDO2 ; CSN=NSS)</text>
+  <text x="790" y="222">DIO0, DIO1</text>
   <text x="790" y="250">ANT -&gt; filtre passe-bas Z1 (CLC) -&gt; J2</text>
   <text x="790" y="280">Note : la commutation de fréquence FSK</text>
   <text x="790" y="296">est faite par SPI (RadioLib) : pas de</text>

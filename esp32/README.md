@@ -1,8 +1,9 @@
 # StarMeteo ESP32
 
-Équivalent fonctionnel de `starmeteo_v2.py` (Raspberry Pi + rpitx) sur ESP32.
-L'ESP32 récupère les prévisions Open-Meteo, encode les trames StarMeteo
-(heure/zones et prévisions 5 jours) et les émet en POCSAG 1200 bauds
+Étude de portage de `starmeteo_v2.py` (Raspberry Pi + rpitx) sur ESP32,
+non encore validée sur matériel ni sur la station.
+Le firmware vise à récupérer les prévisions Open-Meteo, encoder les trames StarMeteo
+(heure/zones et prévisions 5 jours) et les émettre en POCSAG 1200 bauds
 (RIC 25176, fonction D, 466,20625 MHz, ±4,5 kHz) via un module **SX1278**.
 
 ## Pourquoi un module radio externe
@@ -12,36 +13,12 @@ aucun synthétiseur VHF/UHF : il faut un émetteur FSK. Le SX1278 (modules Ra-02
 RFM98W, 137–525 MHz) couvre 466 MHz. RadioLib (`PagerClient`) module le POCSAG en
 déplaçant la fréquence porteuse par SPI : aucun signal DATA n'est nécessaire.
 
-## Variante CC1101
-
-Le firmware gère aussi un module **CC1101** : dans `config.h`, mettre
-`#define RADIO_CHIP RADIO_CC1101`. Le câblage SPI est le même (voir ci-dessous).
-
-| CC1101 | ESP32 |
-|---|---|
-| VCC / GND | 3V3 / GND |
-| SCK, SO (MISO), SI (MOSI) | GPIO18, GPIO19, GPIO23 |
-| CSN | GPIO5 |
-| GDO0 | GPIO26 |
-| GDO2 | GPIO33 |
-
-RESET n'existe pas sur le module (GPIO14 inutilisé). Réserves :
-
-- Le CC1101 « 433 MHz » est spécifié de 387 à 464 MHz : 466,2 MHz est hors plage, et
-  son adaptation d'antenne est prévue pour 433 MHz. Prévoir un contrôle au récepteur.
-- Puissance maximale d'environ +10 dBm (`TX_POWER_DBM` ≤ 10).
-- RadioLib décale la fréquence en réécrivant les registres FREQ à chaque bit. Le
-  comportement du synthétiseur du CC1101 (recalibration) à 1200 bauds n'est pas validé
-  ici. Si le signal est instable, repli possible : mode asynchrone (GDO0 piloté par
-  l'ESP32, 0 → +4,5 kHz, 1 → −4,5 kHz), qui demande un encodeur POCSAG propre.
-- Le SX1278 reste recommandé pour ce projet.
-
 ## Correspondance avec la version Raspberry Pi
 
 | Raspberry Pi | ESP32 |
 |---|---|
 | `starmeteo` (C, rf-tools) | `src/starmeteo_frame.cpp` (port, sortie identique) |
-| `pocsag` + `librpitx` | RadioLib `PagerClient` + SX1278 (ou CC1101) |
+| `pocsag` + `librpitx` | RadioLib `PagerClient` + SX1278 |
 | Open-Meteo (`urllib`) | `HTTPClient` + ArduinoJson |
 | Cron du service systemd | horaires modifiables sur la page web (`http://starmeteo.local/`) |
 | TUI `starmeteo-config` | page web de configuration + commandes série `t` `f` `p` |
@@ -66,8 +43,9 @@ Si le Wi-Fi est injoignable, la carte crée le réseau `StarMeteo-Setup` (mot de
    de référence) ; commande série `p` pour afficher les trames sans émettre.
 4. **Validation radio** : vérifier fréquence et excursion avec un récepteur SDR et un
    décodeur POCSAG (multimon-ng), puis avec un récepteur StarMeteo.
-5. **Carte dédiée** : réaliser le PCB (schéma et nomenclature dans `hardware/`),
-   filtre passe-bas réglé au NanoVNA, boîtier avec connecteur SMA.
+5. **Carte dédiée** : les documents de `hardware/` sont des esquisses, pas un
+   dossier de fabrication validé ; contrôler le schéma électrique, les
+   empreintes, le brochage de chaque module et le filtre avant tout PCB.
 6. **Mise en service** : alimentation USB 5 V permanente, surveillance série.
 
 ## Câblage (module Ra-02 ↔ ESP32)
@@ -81,12 +59,11 @@ Si le Wi-Fi est injoignable, la carte crée le réseau `StarMeteo-Setup` (mot de
 | MOSI | GPIO23 | | ANT | SMA via filtre |
 
 LED d'émission : GPIO2 → 1 kΩ → LED → GND. Bouton d'émission manuelle : GPIO4 → GND.
-Schémas : [`hardware/schematic_cc1101.svg`](hardware/schematic_cc1101.svg) (CC1101),
-[`hardware/schematic.svg`](hardware/schematic.svg) (SX1278), prix estimés
+Schéma : [`hardware/schematic.svg`](hardware/schematic.svg) (SX1278), prix estimés
 [`hardware/composants_prix.md`](hardware/composants_prix.md), nomenclature
 [`hardware/bom.csv`](hardware/bom.csv), connexions [`hardware/netlist.csv`](hardware/netlist.csv).
 
-### Recommandations PCB
+### Pistes PCB à vérifier
 
 - 2 couches, plan de masse continu côté bas, vias de masse autour du module RF.
 - Piste RF courte (< 15 mm) en 50 Ω, filtre C‑L‑C (5,6 pF / 27 nH / 5,6 pF, fc ≈ 550 MHz)
@@ -105,15 +82,54 @@ Schémas : [`hardware/schematic_cc1101.svg`](hardware/schematic_cc1101.svg) (CC1
 
 ## Limites et points d'attention
 
-- Le firmware n'a **pas été compilé ni testé sur matériel** dans cet environnement
-  (registre PlatformIO inaccessible) ; seul l'encodeur a été validé sur PC, octet pour
-  octet contre l'encodeur C de référence. Les versions de bibliothèques sont épinglées
-  dans `platformio.ini` (API RadioLib 7.x).
+- Le firmware n'a **pas été compilé ni testé sur matériel** dans cet environnement.
+  Les vecteurs de l'encodeur sont comparés à la référence C ; cela ne valide ni le
+  signal POCSAG ni la réception sur une station. Les versions sont épinglées
+  dans `platformio.ini` (RadioLib 7.1.2).
+- Le SX1278 utilise ici la sortie PA_BOOST : RadioLib accepte 2 à 17 ou 20 dBm,
+  pas -3 à 20 dBm. Après un échec d'initialisation radio, la page de configuration
+  reste accessible et un redémarrage est nécessaire après correction.
+- Contrairement à la version Raspberry Pi, seuls les champs heure et minute sont
+  configurables, pas les cinq champs cron ; l'arrondi des températures à mi-degré
+  peut aussi différer (C++ et Python n'utilisent pas la même règle).
 - La requête HTTPS utilise `setInsecure()` (pas de validation du certificat). Pour la
   durcir, fournir le certificat racine avec `setCACert()`.
 - Alertes météo et probabilités de pluie ne sont pas émises (comme la version RPi).
-- Un module Ra-02 est adapté à 433 MHz ; à 466 MHz l'adaptation est légèrement
-  dégradée, ce qui suffit pour des essais locaux.
+- Un module Ra-02 est adapté à 433 MHz ; son adaptation et ses performances à
+  466 MHz restent à mesurer, sans présumer de leur adéquation.
+
+## Cirkit Designer : essai logiciel partiel
+
+La [documentation officielle](https://github.com/CirkitDesign/cirkit-designer-docs/blob/7ee7d393391c11fecb572444a37c794494f30273/docs/platforms/esp32-s3.md)
+décrit la simulation Arduino de l'ESP32-S3, pas celle de l'ESP32 DevKit de ce
+projet. Elle documente [l'éditeur de code et le lancement](https://github.com/CirkitDesign/cirkit-designer-docs/blob/7ee7d393391c11fecb572444a37c794494f30273/docs/tutorials/simulating-your-circuit.md),
+et précise que [chaque composant nécessite son propre modèle](https://github.com/CirkitDesign/cirkit-designer-docs/blob/7ee7d393391c11fecb572444a37c794494f30273/docs/guides/simulation-support.md).
+Le Wi-Fi virtuel est documenté sous le nom [CirkitWifi](https://github.com/CirkitDesign/cirkit-designer-docs/blob/7ee7d393391c11fecb572444a37c794494f30273/docs/guides/wifi-networking.md).
+
+L'accès à l'application et à l'adresse
+[www.cirkitdesigner.com/docs/](https://www.cirkitdesigner.com/docs/) n'a pas
+été possible ici ; les sources GitHub ci-dessus ont été consultées. Aucun format d'import de
+**projet complet** n'a été vérifié ; les SVG, PNG et Fritzing cités par
+le [Component Builder](https://github.com/CirkitDesign/cirkit-designer-docs/blob/7ee7d393391c11fecb572444a37c794494f30273/docs/custom-simulation-parts/getting-started.md)
+représentent une image de composant, pas une simulation de circuit. Les SVG et
+CSV de `hardware/` sont donc des documents statiques, pas des fichiers de simulation.
+
+Pour tenter un test limité de l'encodeur, sans radio, assembler un sketch autonome
+depuis le dossier `esp32` :
+
+```sh
+{ cat src/starmeteo_frame.h; sed '/#include "starmeteo_frame.h"/d' src/starmeteo_frame.cpp; cat simulation/cirkit_sketch.ino; } > /tmp/starmeteo-cirkit.ino
+```
+
+Dans Cirkit Designer, créer un projet vide, ajouter une carte **ESP32-S3**
+compatible simulation, coller le contenu du sketch dans l'éditeur de code,
+vérifier puis lancer le simulateur. La console série à 115200 bauds devrait
+afficher `Trame heure : OK` et `Trame previsions : OK`. Ce parcours n'a pas pu
+être exécuté dans l'application. Il teste uniquement deux vecteurs de l'encodeur
+réel, sans Wi-Fi, NTP, Web, RadioLib, SPI ni émission ou réception RF. Il ne valide
+pas le firmware complet ; la disponibilité et le comportement d'un modèle SX1278
+n'ont pas été établis. Une simulation fidèle nécessiterait notamment un
+modèle radio et une vérification des dépendances et du brochage sur la carte simulée.
 
 ## Réglementation
 

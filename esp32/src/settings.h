@@ -6,6 +6,7 @@
 #include <Preferences.h>
 
 #include "config.h"
+#include "input_validation.h"
 
 struct Settings {
   String ssid = WIFI_SSID;
@@ -64,33 +65,7 @@ inline void saveSettings(const Settings &s) {
 // "*" ou liste/plages séparées par des virgules : "0,1,30" ou "8-18".
 // Retourne false si la saisie est invalide ou vide.
 inline bool parseList(String text, int maxValue, uint64_t &mask) {
-  text.trim();
-  if (text == "*") {
-    mask = (1ULL << (maxValue + 1)) - 1;
-    return true;
-  }
-  uint64_t out = 0;
-  int start = 0;
-  while (start <= (int)text.length()) {
-    int comma = text.indexOf(',', start);
-    if (comma < 0) comma = text.length();
-    String part = text.substring(start, comma);
-    part.trim();
-    if (part.length() == 0) return false;
-    const int dash = part.indexOf('-');
-    int lo, hi;
-    if (dash > 0) {
-      lo = part.substring(0, dash).toInt();
-      hi = part.substring(dash + 1).toInt();
-    } else {
-      lo = hi = part.toInt();
-    }
-    if (lo < 0 || hi > maxValue || lo > hi) return false;
-    for (int v = lo; v <= hi; v++) out |= 1ULL << v;
-    start = comma + 1;
-  }
-  mask = out;
-  return out != 0;
+  return parseSchedule(text.c_str(), maxValue, mask);
 }
 
 inline String formatList(uint64_t mask, int maxValue) {

@@ -2,7 +2,7 @@ Ref,Valeur,Boîtier,Description
 U1,ESP32-WROOM-32E (4 Mo),module,Microcontrôleur Wi-Fi
 U2,AP2112K-3.3,SOT-23-5,Régulateur LDO 3V3 600 mA
 U3,CP2102N-A02-GQFN24,QFN-24,Pont USB-UART (ou CH340C)
-U4,SX1278 Ra-02 (ou RFM98W),module 16 x 17 mm,Émetteur FSK 137-525 MHz (variante : CC1101 433 MHz au même emplacement)
+U4,SX1278 Ra-02 (ou RFM98W),module à vérifier,Émetteur FSK : empreinte et brochage à vérifier pour chaque module
 J1,USB-C 16 broches (alim + données USB 2.0),CMS,Connecteur USB
 J2,SMA femelle bord de carte,CMS,Sortie antenne
 L1,27 nH (précision 2 %),0402,Filtre passe-bas

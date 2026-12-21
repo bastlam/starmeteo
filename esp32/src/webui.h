@@ -8,6 +8,7 @@
 
 static WebServer webServer(80);
 static Settings *webSettings = nullptr;
+static bool webRadioReady = false;
 // 0 = rien, 't' = heure, 'f' = prévisions, 'a' = les deux (traité par loop()).
 static volatile char webPendingTx = 0;
 
@@ -64,7 +65,7 @@ static void handleRoot() {
   h += "<h2>Radio</h2>";
   h += field("Fréquence (MHz)", "freq", String(s.frequencyMHz, 5));
   h += field("Puissance (dBm)", "power", String(s.powerDbm),
-             "SX1278 : -3 à 20 ; CC1101 : -30 à 10. Rester bas.");
+             "SX1278 PA_BOOST : 2 à 17 ou 20.");
   h += "<h2>Wi-Fi</h2>";
   h += field("SSID", "ssid", s.ssid);
   h += "<label>Mot de passe<input type=password name=pass "
@@ -79,26 +80,21 @@ static void handleRoot() {
 
 static bool applyField(const char *name, int minV, int maxV, int &out) {
   if (!webServer.hasArg(name)) return false;
-  const int v = webServer.arg(name).toInt();
-  if (v < minV || v > maxV) return false;
-  out = v;
-  return true;
+  return parseInteger(webServer.arg(name).c_str(), minV, maxV, out);
 }
 
 static void handleSave() {
   if (!webAuthorized()) return;
   Settings n = *webSettings;
   bool ok = true;
-  n.latitude = webServer.arg("lat").toFloat();
-  n.longitude = webServer.arg("lon").toFloat();
-  ok &= n.latitude >= -90 && n.latitude <= 90;
-  ok &= n.longitude >= -180 && n.longitude <= 180;
-  ok &= applyField("area", 0, 255, n.areaId);
+  ok &= parseReal(webServer.arg("lat").c_str(), -90, 90, n.latitude);
+  ok &= parseReal(webServer.arg("lon").c_str(), -180, 180, n.longitude);
+  ok &= applyField("area", 1, 127, n.areaId);
   ok &= applyField("trep", 1, 10, n.timeRepeats);
   ok &= applyField("frep", 1, 10, n.forecastRepeats);
-  ok &= applyField("power", -30, 20, n.powerDbm);
-  n.frequencyMHz = webServer.arg("freq").toFloat();
-  ok &= n.frequencyMHz >= 300 && n.frequencyMHz <= 960;
+  ok &= applyField("power", 2, 20, n.powerDbm);
+  ok &= parseReal(webServer.arg("freq").c_str(), 137, 525, n.frequencyMHz);
+  ok &= validRadioSettings(n.frequencyMHz, n.powerDbm);
   ok &= parseList(webServer.arg("tmin"), 59, n.timeMinutes);
   ok &= parseList(webServer.arg("thour"), 23, n.timeHours);
   ok &= parseList(webServer.arg("fmin"), 59, n.forecastMinutes);
@@ -120,6 +116,10 @@ static void handleSave() {
 
 static void handleTx() {
   if (!webAuthorized()) return;
+  if (!webRadioReady) {
+    webServer.send(503, "text/plain", "Radio non initialisee");
+    return;
+  }
   const String t = webServer.arg("t");
   if (t == "t" || t == "f") webPendingTx = t[0];
   webServer.sendHeader("Location", "/");
